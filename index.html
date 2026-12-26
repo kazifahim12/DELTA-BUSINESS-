@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0b3b75" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Delta Business KW — Laundry Supply Manager</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0b4a8f;
+      --primary-dark: #083366;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --green: #059669;
+      --green-bg: #d1fae5;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --bill-paper: #eef6df;
+      --bill-blue: #124486;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      line-height: 1.4;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    button { cursor: pointer; border: none; background: none; }
+
+    /* Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(8, 51, 102, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .status-pill.offline .status-dot { background: #fbbf24; }
+
+    .lang-select {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+    .lang-select option { color: #0f172a; background: #fff; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.26); }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: 19px; font-weight: 800; color: var(--text); margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kpi-val.green { color: var(--green); }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-val.red { color: var(--red); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-soft { background: #e2e8f0; color: #1e293b; }
+    .btn-soft:hover { background: #cbd5e1; }
+    .btn-danger-soft { background: var(--red-bg); color: var(--red); }
+    .btn-green-soft { background: var(--green-bg); color: #065f46; }
+    .btn-blue-soft { background: var(--primary-light); color: var(--primary); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .quick-actions { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-bg); color: #065f46; }
+    .badge-amber { background: var(--amber-bg); color: #92400e; }
+    .badge-red { background: var(--red-bg); color: #991b1b; }
+    .badge-blue { background: var(--primary-light); color: var(--primary); }
+    .badge-gray { background: #e2e8f0; color: #334155; }
+
+    /* Inputs & Filters */
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* List Items */
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .bill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .bill-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bill-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    /* Shop Cards with Photo */
+    .shops-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .shops-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .shop-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shop-header {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      align-items: center;
+    }
+
+    .shop-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #e2e8f0;
+      border: 2px solid #cbd5e1;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .shop-thumb-placeholder {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      border: 2px dashed #7dd3fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      flex-shrink: 0;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    /* Items Grid */
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .items-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .items-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item-card.low { border-color: #fca5a5; background: #fffafb; }
+
+    /* Calendar Grid */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid #f1f5f9;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      position: relative;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .cal-day.empty { background: transparent; border: none; cursor: default; }
+    .cal-day.today { border: 2px solid var(--accent); background: #e0f2fe; color: var(--primary-dark); }
+    .cal-day.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cal-dots {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+    }
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .cal-dot.bill { background: #10b981; }
+    .cal-dot.unpaid { background: #f59e0b; }
+    .cal-day.selected .cal-dot.bill { background: #a7f3d0; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 8px;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-radius: 10px;
+    }
+    .bnav-btn.active { color: var(--primary); }
+    .bnav-btn svg { width: 20px; height: 20px; }
+
+    /* Floating AI Assistant Button */
+    .ai-fab {
+      position: fixed;
+      bottom: 76px;
+      right: 16px;
+      z-index: 45;
+      background: linear-gradient(135deg, #0b4a8f, #0284c7);
+      color: #fff;
+      border-radius: 999px;
+      padding: 11px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.42);
+    }
+    [dir="rtl"] .ai-fab { right: auto; left: 16px; }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-overlay { align-items: center; padding: 16px; }
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.25);
+    }
+    @media (min-width: 640px) {
+      .modal-box { border-radius: 18px; }
+    }
+
+    .modal-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+    }
+    .modal-head h3 { font-size: 15px; font-weight: 800; color: var(--text); }
+
+    .modal-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* AI Chat */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 270px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .chat-msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      max-width: 90%;
+      white-space: pre-wrap;
+    }
+    .chat-msg.ai {
+      background: #fff;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      color: var(--text);
+    }
+    .chat-msg.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+    }
+    .mic-pulse {
+      animation: pulse 1.1s infinite;
+      background: var(--red) !important;
+      color: #fff !important;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+    }
+
+    /* Delta Business Authentic Bill Book Styling */
+    .delta-bill-sheet {
+      position: relative;
+      overflow: hidden;
+      background: var(--bill-paper);
+      color: var(--bill-blue);
+      border: 2px solid var(--bill-blue);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 12px;
+      margin: 0 auto;
+    }
+    .bill-watermark {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-24deg);
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      padding: 6px 22px;
+      border: 5px solid currentColor;
+      border-radius: 10px;
+      opacity: 0.16;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 2;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .bill-watermark.paid { color: #059669; }
+    .bill-watermark.unpaid { color: #dc2626; }
+    .thermal-80 .bill-watermark { font-size: 32px; border-width: 3px; padding: 4px 12px; letter-spacing: 3px; }
+    .thermal-58 .bill-watermark { font-size: 24px; border-width: 2.5px; padding: 3px 8px; letter-spacing: 2px; }
+    .delta-bill-sheet.thermal-80 {
+      max-width: 310px;
+      background: #fff;
+      color: #000;
+      border: 1px dashed #333;
+      padding: 10px;
+      font-size: 11px;
+    }
+    .delta-bill-sheet.thermal-58 {
+      max-width: 230px;
+      background: #fff;
+      color: #000;
+      border: 1px dashed #333;
+      padding: 8px;
+      font-size: 10px;
+    }
+
+    .bill-header-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 6px;
+      align-items: center;
+      border-bottom: 1.5px solid var(--bill-blue);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .thermal-80 .bill-header-grid,
+    .thermal-58 .bill-header-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+      border-bottom-color: #000;
+    }
+
+    .bill-serial {
+      color: #c81e1e;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .thermal-80 .bill-serial, .thermal-58 .bill-serial { color: #000; font-size: 14px; }
+
+    .bill-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 11px;
+    }
+    .bill-table th, .bill-table td {
+      border: 1px solid var(--bill-blue);
+      padding: 4px 5px;
+    }
+    .thermal-80 .bill-table th, .thermal-80 .bill-table td,
+    .thermal-58 .bill-table th, .thermal-58 .bill-table td {
+      border-color: #000;
+      padding: 3px 3px;
+      font-size: 10px;
+    }
+    .bill-table th { background: rgba(18, 68, 134, 0.08); font-weight: 700; text-align: center; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+
+    .bill-footer-bar {
+      background: var(--bill-blue);
+      color: #fff;
+      text-align: center;
+      padding: 6px 8px;
+      font-size: 10px;
+      margin-top: 10px;
+      border-radius: 3px;
+      line-height: 1.4;
+    }
+    .thermal-80 .bill-footer-bar, .thermal-58 .bill-footer-bar {
+      background: #000;
+      color: #fff;
+      font-size: 9px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print Styles (Universal: A4/A5, 80mm, 58mm) */
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      body > *:not(#invoiceModal) { display: none !important; }
+      #invoiceModal {
+        position: static !important;
+        display: block !important;
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      #invoiceModal .modal-box {
+        max-width: none !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      .no-print { display: none !important; }
+      #invoiceModal .modal-body { padding: 0 !important; overflow: visible !important; }
+      .delta-bill-sheet {
+        border-width: 1.5px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 56" width="28" height="26">
+          <polygon points="32,3 61,53 3,53" fill="#124486"/>
+          <polygon points="32,16 50,48 14,48" fill="#ffffff"/>
+          <polygon points="32,26 42,44 22,44" fill="#124486"/>
+        </svg>
+      </div>
+      <div style="min-width:0">
+        <div class="brand-title">DELTA BUSINESS</div>
+        <div class="brand-sub" id="topClockLine">Zafar Kazi • Kuwait</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span id="onlineStatusPill" class="status-pill" title="Works offline and online">
+        <span class="status-dot"></span>
+        <span id="onlineStatusText">Online</span>
+      </span>
+      <select id="uiLangSelect" class="lang-select" aria-label="App Language">
+        <option value="en">EN</option>
+        <option value="ar">عربي</option>
+        <option value="ur">اردو</option>
+        <option value="hi">हिंदी</option>
+        <option value="bn">বাংলা</option>
+      </select>
+      <button id="openSettingsBtn" class="icon-btn" title="Storage & Backup" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: HOME DASHBOARD -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="quick-actions">
+        <button id="homeNewBillBtn" class="btn btn-primary">
+          <span>+ <span data-i18n="newBill">New Bill</span></span>
+        </button>
+        <button id="homeFromMsgBtn" class="btn btn-accent">
+          <span data-i18n="billFromMsg">Msg / Voice Bill</span>
+        </button>
+        <button id="homeAddShopBtn" class="btn btn-blue-soft">
+          <span>+ <span data-i18n="addShop">Add Laundry</span></span>
+        </button>
+        <button id="homeOpenAiBtn" class="btn btn-green-soft">
+          <span data-i18n="aiAssistant">AI Assistant</span>
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="todaySales">Today's Sales</div>
+          <div class="kpi-val" id="kpiTodaySales">0.000 KD</div>
+          <div class="kpi-sub" id="kpiTodayCount">0 bills</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="yearSales">12-Month Sales</div>
+          <div class="kpi-val green" id="kpiYearSales">0.000 KD</div>
+          <div class="kpi-sub" id="kpiYearCollected">0.000 KD collected</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="pendingBalance">Pending Balance</div>
+          <div class="kpi-val amber" id="kpiPendingTotal">0.000 KD</div>
+          <div class="kpi-sub" id="kpiPendingCount">0 open bills</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="lowStock">Low Stock</div>
+          <div class="kpi-val red" id="kpiLowStockCount">0</div>
+          <div class="kpi-sub" id="kpiTotalMaterials">18 materials</div>
+        </div>
+      </div>
+
+      <div id="lowStockAlertCard" class="card" style="display:none; background:#fff1f2; border-color:#fecdd3;">
+        <div class="section-head" style="margin-bottom:4px;">
+          <div class="section-title" style="color:#9f1239;" data-i18n="restockAlert">Restock Alert</div>
+          <button id="goItemsFromAlert" class="btn btn-sm btn-danger-soft" data-i18n="viewItems">Check Stock</button>
+        </div>
+        <div id="lowStockAlertText" style="font-size:12px; color:#be123c;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <div class="section-title" data-i18n="activeDeliveries">Pending & Active Deliveries</div>
+            <div class="section-sub" id="homeDateLabel"></div>
+          </div>
+          <button data-jump="bills" class="btn btn-sm btn-soft" data-i18n="viewAll">View All</button>
+        </div>
+        <div id="homeDeliveryList" class="list-stack"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <div class="section-title" data-i18n="pendingCollections">Pending Collections (Credit)</div>
+            <div class="section-sub" data-i18n="tapRecordPay">Tap to record Cash / KNET / WAMD payment</div>
+          </div>
+        </div>
+        <div id="homePendingList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BILLS & ORDERS -->
+    <section id="tab-bills" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <div class="section-title" data-i18n="billsAndOrders">Bills & Deliveries</div>
+          <div class="section-sub" data-i18n="deltaBillSub">Delta Business Cash/Credit Invoices (1+ Year History)</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="billsFromMsgBtn" class="btn btn-sm btn-accent" data-i18n="billFromMsg">Msg / Voice</button>
+          <button id="billsNewBtn" class="btn btn-sm btn-primary">+ <span data-i18n="newBill">New Bill</span></button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:10px;">
+        <div class="form-grid-2" style="margin-bottom:8px;">
+          <input id="billSearchInput" class="input" type="text" placeholder="Search shop, bill #, item..." />
+          <select id="billMonthFilter" class="select"></select>
+        </div>
+        <div class="filter-bar" style="margin-bottom:0;" id="billStatusFilterBar">
+          <button data-bfilter="all" class="chip active">All</button>
+          <button data-bfilter="Pending" class="chip">Pending</button>
+          <button data-bfilter="Delivered" class="chip">Delivered</button>
+          <button data-bfilter="Unpaid" class="chip">Unpaid / Credit</button>
+          <button data-bfilter="Paid" class="chip">Paid</button>
+        </div>
+      </div>
+
+      <div id="billsList" class="list-stack"></div>
+    </section>
+
+    <!-- TAB 3: CALENDAR -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="card">
+        <div class="cal-header">
+          <button id="calPrevBtn" class="btn btn-sm btn-soft">◀</button>
+          <div style="text-align:center;">
+            <div id="calMonthTitle" class="section-title"></div>
+            <div id="calAutoDateNote" class="section-sub">Auto Kuwait Date</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button id="calTodayBtn" class="btn btn-sm btn-blue-soft" data-i18n="today">Today</button>
+            <button id="calNextBtn" class="btn btn-sm btn-soft">▶</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calDowRow"></div>
+        <div class="cal-grid" id="calDaysGrid" style="margin-top:4px;"></div>
+        <div style="display:flex; gap:14px; font-size:11px; color:var(--muted); margin-top:10px; justify-content:center;">
+          <span><span class="cal-dot bill" style="display:inline-block;"></span> Paid / Delivered</span>
+          <span><span class="cal-dot unpaid" style="display:inline-block;"></span> Pending / Unpaid</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <div class="section-title" id="calSelectedDateTitle">Selected Day</div>
+            <div class="section-sub" id="calSelectedDateSummary"></div>
+          </div>
+          <button id="calAddBillForDateBtn" class="btn btn-sm btn-primary">+ <span data-i18n="newBill">New Bill</span></button>
+        </div>
+        <div id="calSelectedBillsList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LAUNDRY SHOPS (CUSTOMERS) -->
+    <section id="tab-shops" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <div class="section-title" data-i18n="laundryShops">Laundry Shops</div>
+          <div class="section-sub" data-i18n="shopsPhotoHint">Front shop photo helps recognize every laundry easily</div>
+        </div>
+        <button id="shopsAddBtn" class="btn btn-sm btn-primary">+ <span data-i18n="addShop">Add Laundry</span></button>
+      </div>
+
+      <div class="card" style="padding:10px;">
+        <div class="form-grid-2">
+          <input id="shopSearchInput" class="input" type="text" placeholder="Search laundry, contact, phone..." />
+          <select id="shopAreaFilter" class="select">
+            <option value="all">All Areas</option>
+            <option value="Fahaheel">Fahaheel</option>
+            <option value="Mangaf">Mangaf</option>
+            <option value="Hawalli">Hawalli</option>
+            <option value="Salmiya">Salmiya</option>
+            <option value="Farwaniya">Farwaniya</option>
+            <option value="Shuwaikh">Shuwaikh</option>
+            <option value="Mahboula">Mahboula</option>
+            <option value="Jahra">Jahra</option>
+            <option value="Kuwait City">Kuwait City</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="shopsGrid" class="shops-grid"></div>
+    </section>
+
+    <!-- TAB 5: MATERIALS & STOCK -->
+    <section id="tab-items" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <div class="section-title" data-i18n="materialsList">Materials & Pricing (K.D.)</div>
+          <div class="section-sub" data-i18n="materialsSub">Your 18 laundry materials — edit prices manually or by AI voice</div>
+        </div>
+        <button id="itemsAddBtn" class="btn btn-sm btn-primary">+ <span data-i18n="addItem">Add Item</span></button>
+      </div>
+
+      <div class="card" style="padding:10px;">
+        <input id="itemSearchInput" class="input" type="text" placeholder="Search material (Saboon, Hangers, Colorox, Nisha...)" />
+      </div>
+
+      <div id="itemsGrid" class="items-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Floating AI Assistant Button -->
+  <button id="aiFabBtn" class="ai-fab" aria-label="Open AI Assistant">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+      <line x1="12" y1="19" x2="12" y2="23"/>
+      <line x1="8" y1="23" x2="16" y2="23"/>
+    </svg>
+    <span data-i18n="aiAssistant">AI Assistant</span>
+  </button>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Main Navigation">
+    <button data-nav="home" class="bnav-btn active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="navHome">Home</span>
+    </button>
+    <button data-nav="bills" class="bnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+      <span data-i18n="navBills">Bills</span>
+    </button>
+    <button data-nav="calendar" class="bnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span data-i18n="navCalendar">Calendar</span>
+    </button>
+    <button data-nav="shops" class="bnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+      <span data-i18n="navShops">Shops</span>
+    </button>
+    <button data-nav="items" class="bnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span data-i18n="navItems">Items</span>
+    </button>
+  </nav>
+
+  <!-- MODAL 1: NEW / EDIT BILL -->
+  <div id="billFormModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="createDeltaBill">Create Delta Business Bill</h3>
+        <button data-close="billFormModal" class="btn btn-sm btn-soft">✕</button>
+      </div>
+      <form id="billForm" class="modal-body">
+        <div class="form-grid" style="gap:12px;">
+          <div class="form-grid-2">
+            <div>
+              <label class="label" data-i18n="selectShop">Laundry Shop *</label>
+              <select id="bfShopSelect" class="select" required></select>
+            </div>
+            <div>
+              <label class="label" data-i18n="billDate">Date (Auto Kuwait) *</label>
+              <input id="bfDateInput" class="input" type="date" required />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div>
+              <label class="label">Bill Type</label>
+              <select id="bfTypeSelect" class="select">
+                <option value="Credit">Credit (بالحساب)</option>
+                <option value="Cash">Cash (نقداً)</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Order No.</label>
+              <input id="bfOrderNoInput" class="input" type="text" placeholder="Optional" />
+            </div>
+            <div>
+              <label class="label">Promise (Days)</label>
+              <input id="bfPromiseDaysInput" class="input" type="number" min="0" value="15" />
+            </div>
+          </div>
+
+          <div id="bfVoiceNotePreview" style="display:none; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:8px;">
+            <div style="font-size:11px; font-weight:700; color:#1d4ed8; margin-bottom:4px;">Attached Customer Voice Note / Message</div>
+            <div id="bfSourceTextPreview" style="font-size:12px; color:#1e293b; margin-bottom:4px;"></div>
+            <audio id="bfAudioPlayer" controls style="width:100%; height:32px; display:none;"></audio>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label class="label" style="margin:0;">Particulars / Materials *</label>
+              <div style="display:flex; gap:6px;">
+                <button type="button" id="bfLoadMsgToolBtn" class="btn btn-sm btn-blue-soft">Paste Msg / Voice</button>
+                <button type="button" id="bfAddRowBtn" class="btn btn-sm btn-soft">+ Add Row</button>
+              </div>
+            </div>
+            <div id="bfRowsContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="label">Receiver's Name</label>
+              <input id="bfReceiverName" class="input" type="text" placeholder="Optional" />
+            </div>
+            <div>
+              <label class="label">Civil I.D. No.</label>
+              <input id="bfCivilId" class="input" type="text" placeholder="Optional" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="label">Paid Now (K.D.)</label>
+              <input id="bfPaidNowInput" class="input" type="number" step="0.001" min="0" value="0" />
+            </div>
+            <div>
+              <label class="label">Sold By</label>
+              <input id="bfSoldByInput" class="input" type="text" value="Zafar Kazi" />
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:11px; color:var(--muted);">TOTAL AMOUNT (K.D. / Fils)</div>
+              <div id="bfTotalFilsSplit" style="font-size:12px; color:var(--primary); font-weight:600;">0 K.D. | 000 Fils</div>
+            </div>
+            <div id="bfTotalDisplay" style="font-size:20px; font-weight:800; color:var(--text);">0.000 KD</div>
+          </div>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" data-close="billFormModal" class="btn btn-soft">Cancel</button>
+        <button type="submit" form="billForm" class="btn btn-primary">Save & Open Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BILL FROM CUSTOMER MESSAGE / VOICE NOTE -->
+  <div id="msgVoiceModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Prepare Bill from Customer Message / Voice</h3>
+        <button data-close="msgVoiceModal" class="btn btn-sm btn-soft">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+        <p style="font-size:12px; color:var(--muted);">
+          Paste a customer's WhatsApp message (English, Arabic, Urdu, Hindi, Bengali, or Roman Urdu) OR attach/play their voice note and tap the mic to auto-fill a Delta Business bill.
+        </p>
+
+        <div>
+          <label class="label">1. Attach Customer Voice Note Audio (Optional)</label>
+          <input id="mvAudioFileInput" class="input" type="file" accept="audio/*" />
+          <audio id="mvAudioPreview" controls style="width:100%; margin-top:6px; display:none;"></audio>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label class="label" style="margin:0;">2. Customer Message or Dictated Voice Note</label>
+            <button type="button" id="mvMicBtn" class="btn btn-sm btn-blue-soft">🎤 Listen / Speak</button>
+          </div>
+          <textarea id="mvTextInput" class="textarea" rows="4" placeholder="Example: Salam, Al Noor Laundry needs 4 saboon, 2 colorox, 3 hangers, 1 big kiss, 2 comfort"></textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="chip mv-sample-btn" data-sample="Al-Noor Laundry: 4 saboon, 2 colorox, 2 comfort, 1 big kiss">Sample EN</button>
+          <button type="button" class="chip mv-sample-btn" data-sample="Gulf Star: 3 hangers, 2 burmol, 1 targo, 2 bravo nisha bhej do">Sample Urdu/Hindi</button>
+          <button type="button" class="chip mv-sample-btn" data-sample="5 صابون 2 كلوركس 3 كمفورت 1 كيس كبير">Sample Arabic</button>
+        </div>
+
+        <div id="mvParsedPreview" style="display:none; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:10px; font-size:12px;"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="mvParseBtn" class="btn btn-soft">Detect Items</button>
+        <button type="button" id="mvCreateBillBtn" class="btn btn-primary">Auto-Fill Bill →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: DELTA BUSINESS INVOICE PREVIEW & UNIVERSAL PRINT -->
+  <div id="invoiceModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:760px;">
+      <div class="modal-head no-print">
+        <h3>Delta Business Invoice & Print</h3>
+        <button data-close="invoiceModal" class="btn btn-sm btn-soft">✕</button>
+      </div>
+
+      <div class="no-print" style="padding:10px 14px; background:#fff; border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="font-size:12px; font-weight:700; color:#334155;">Bill Language:</span>
+          <select id="billPrintLangSelect" class="select" style="width:auto; padding:5px 8px; font-size:12px;">
+            <option value="bilingual">English + عربي (Original)</option>
+            <option value="en">English Only</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="font-size:12px; font-weight:700; color:#334155;">Printer Size:</span>
+          <select id="billPrinterSizeSelect" class="select" style="width:auto; padding:5px 8px; font-size:12px;">
+            <option value="a4">A4 / A5 (Big Printer)</option>
+            <option value="thermal-80">80mm Mobile Thermal</option>
+            <option value="thermal-58">58mm Pocket Thermal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-body" id="invoiceSheetHost"></div>
+
+      <div class="modal-foot no-print">
+        <button type="button" id="invWhatsAppCopyBtn" class="btn btn-sm btn-green-soft">Copy WhatsApp Bill</button>
+        <button type="button" id="invBtPrintBtn" class="btn btn-sm btn-blue-soft">Bluetooth Thermal</button>
+        <button type="button" id="invPrintBtn" class="btn btn-sm btn-primary">Print (Any Printer / PDF)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADD / EDIT LAUNDRY SHOP (WITH FRONT PHOTO) -->
+  <div id="shopModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="shopModalTitle">Add Laundry Shop</h3>
+        <button data-close="shopModal" class="btn btn-sm btn-soft">✕</button>
+      </div>
+      <form id="shopForm" class="modal-body">
+        <input type="hidden" id="sfIdInput" />
+        <input type="hidden" id="sfPhotoDataInput" />
+        <div class="form-grid">
+          <div style="display:flex; align-items:center; gap:12px; background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:10px;">
+            <div id="sfPhotoPreviewBox" class="shop-thumb-placeholder">Shop Front Photo</div>
+            <div style="flex:1;">
+              <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Laundry Front Photo</div>
+              <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">Snap a quick front picture from Android camera or gallery so you recognize the shop.</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <label class="btn btn-sm btn-blue-soft" style="cursor:pointer;">
+                  📷 Camera / Gallery
+                  <input id="sfPhotoFileInput" type="file" accept="image/*" capture="environment" style="display:none;" />
+                </label>
+                <button type="button" id="sfRemovePhotoBtn" class="btn btn-sm btn-soft">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="label">Laundry Name *</label>
+            <input id="sfNameInput" class="input" type="text" required placeholder="e.g. Al-Noor Express Laundry" />
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="label">Contact Person *</label>
+              <input id="sfContactInput" class="input" type="text" required placeholder="e.g. Abu Khaled" />
+            </div>
+            <div>
+              <label class="label">Phone / WhatsApp *</label>
+              <input id="sfPhoneInput" class="input" type="tel" required placeholder="+965 9912 3456" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="label">Area *</label>
+              <select id="sfAreaInput" class="select">
+                <option value="Fahaheel">Fahaheel</option>
+                <option value="Mangaf">Mangaf</option>
+                <option value="Hawalli">Hawalli</option>
+                <option value="Salmiya">Salmiya</option>
+                <option value="Farwaniya">Farwaniya</option>
+                <option value="Shuwaikh">Shuwaikh</option>
+                <option value="Mahboula">Mahboula</option>
+                <option value="Jahra">Jahra</option>
+                <option value="Kuwait City">Kuwait City</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Block / Street Address</label>
+              <input id="sfAddressInput" class="input" type="text" placeholder="e.g. Block 7, near Masjid" />
+            </div>
+          </div>
+          <div>
+            <label class="label">Regular Order Notes</label>
+            <input id="sfRegularNoteInput" class="input" type="text" placeholder="e.g. Weekly: 3 Saboon, 2 Colorox, 1 Big Kiss" />
+          </div>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" data-close="shopModal" class="btn btn-soft">Cancel</button>
+        <button type="submit" form="shopForm" class="btn btn-primary">Save Laundry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ADD / EDIT MATERIAL ITEM -->
+  <div id="itemModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h3 id="itemModalTitle">Edit Material</h3>
+        <button data-close="itemModal" class="btn btn-sm btn-soft">✕</button>
+      </div>
+      <form id="itemForm" class="modal-body">
+        <input type="hidden" id="ifIdInput" />
+        <div class="form-grid">
+          <div>
+            <label class="label">Material Name *</label>
+            <input id="ifNameInput" class="input" type="text" required />
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="label">Unit / Pack</label>
+              <input id="ifUnitInput" class="input" type="text" placeholder="e.g. Box / Carton / Bottle" />
+            </div>
+            <div>
+              <label class="label">Price (K.D.) *</label>
+              <input id="ifPriceInput" class="input" type="number" step="0.001" min="0" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="label">Stock Qty *</label>
+              <input id="ifStockInput" class="input" type="number" min="0" required />
+            </div>
+            <div>
+              <label class="label">Low Stock Alert *</label>
+              <input id="ifMinStockInput" class="input" type="number" min="1" required />
+            </div>
+          </div>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" data-close="itemModal" class="btn btn-soft">Cancel</button>
+        <button type="submit" form="itemForm" class="btn btn-primary">Save Material</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: RECORD PAYMENT -->
+  <div id="payModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h3>Record Payment (K.D.)</h3>
+        <button data-close="payModal" class="btn btn-sm btn-soft">✕</button>
+      </div>
+      <form id="payForm" class="modal-body">
+        <input type="hidden" id="pfBillIdInput" />
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:12px;">
+          <div id="pfShopName" style="font-weight:700; font-size:14px;"></div>
+          <div style="font-size:12px; color:var(--muted); display:flex; justify-content:space-between; margin-top:4px;">
+            <span id="pfBillNo"></span>
+            <span>Balance: <strong id="pfBalanceText" style="color:var(--amber);"></strong></span>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="label">Amount Received (K.D.) *</label>
+            <input id="pfAmountInput" class="input" type="number" step="0.001" min="0.001" required />
+          </div>
+          <div>
+            <label class="label">Payment Method</label>
+            <select id="pfMethodInput" class="select">
+              <option value="Cash">Cash</option>
+              <option value="KNET">KNET</option>
+              <option value="WAMD / Bank">WAMD / Bank Transfer</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Note</label>
+            <input id="pfNoteInput" class="input" type="text" placeholder="Optional reference" />
+          </div>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" data-close="payModal" class="btn btn-soft">Cancel</button>
+        <button type="submit" form="payForm" class="btn btn-green">Save Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: AI ASSISTANT (VOICE & TEXT) -->
+  <div id="aiModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>AI Assistant (Voice & Text)</h3>
+        <button data-close="aiModal" class="btn btn-sm btn-soft">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="aiChatBox" class="chat-box"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+          <button type="button" class="chip ai-quick-cmd" data-cmd="Change saboon price to 6.500">Set Saboon 6.500</button>
+          <button type="button" class="chip ai-quick-cmd" data-cmd="Calculate 4 saboon + 2 colorox + 3 hangers">Calc K.D.</button>
+          <button type="button" class="chip ai-quick-cmd" data-cmd="Who has pending balance?">Pending Balance</button>
+          <button type="button" class="chip ai-quick-cmd" data-cmd="Bill for Al-Noor: 3 saboon, 2 comfort, 1 big kiss">Make Bill</button>
+          <button type="button" class="chip ai-quick-cmd" data-cmd="Low stock items">Low Stock</button>
+        </div>
+        <form id="aiCommandForm" style="display:flex; gap:6px;">
+          <button type="button" id="aiMicBtn" class="btn btn-blue-soft" title="Voice Input">🎤</button>
+          <input id="aiTextInput" class="input" type="text" placeholder="Type or speak: update price, calculate, make bill..." />
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8: PHOTO FULLSCREEN PREVIEW -->
+  <div id="photoPreviewModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h3 id="photoPreviewTitle">Shop Front Photo</h3>
+        <button data-close="photoPreviewModal" class="btn btn-sm btn-soft">✕</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <img id="photoPreviewImg" alt="Laundry storefront" style="max-width:100%; max-height:65vh; border-radius:12px;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: STORAGE & BACKUP SETTINGS -->
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <h3>Phone Storage & Backup (1+ Year)</h3>
+        <button data-close="settingsModal" class="btn btn-sm btn-soft">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+        <div id="storageStatsBox" style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:12px; font-size:12px; color:#0c4a6e;"></div>
+        <div class="form-grid-2">
+          <button type="button" id="exportBackupBtn" class="btn btn-primary">Export Backup JSON</button>
+          <label class="btn btn-soft" style="cursor:pointer;">
+            Import Backup
+            <input id="importBackupInput" type="file" accept=".json" style="display:none;" />
+          </label>
+        </div>
+        <button type="button" id="resetDataBtn" class="btn btn-danger-soft btn-full">Reset Sample Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ================= TRANSLATIONS (EN, AR, UR, HI, BN) =================
+      const UI_T = {
+        en: {
+          dir: 'ltr', speech: 'en-US',
+          navHome: 'Home', navBills: 'Bills', navCalendar: 'Calendar', navShops: 'Shops', navItems: 'Items',
+          newBill: 'New Bill', billFromMsg: 'Msg / Voice Bill', addShop: 'Add Laundry', aiAssistant: 'AI Assistant',
+          todaySales: "Today's Sales", yearSales: '12-Month Sales', pendingBalance: 'Pending Balance', lowStock: 'Low Stock',
+          restockAlert: 'Restock Alert', viewItems: 'Check Stock', activeDeliveries: 'Pending & Active Deliveries',
+          viewAll: 'View All', pendingCollections: 'Pending Collections (Credit)', tapRecordPay: 'Tap to record Cash / KNET / WAMD payment',
+          billsAndOrders: 'Bills & Deliveries', deltaBillSub: 'Delta Business Cash/Credit Invoices (1+ Year History)',
+          today: 'Today', laundryShops: 'Laundry Shops', shopsPhotoHint: 'Front shop photo helps recognize every laundry easily',
+          materialsList: 'Materials & Pricing (K.D.)', materialsSub: 'Your 18 laundry materials — edit prices manually or by AI voice',
+          addItem: 'Add Item', createDeltaBill: 'Create Delta Business Bill', selectShop: 'Laundry Shop *', billDate: 'Date (Auto Kuwait) *',
+          online: 'Online', offline: 'Offline'
+        },
+        ar: {
+          dir: 'rtl', speech: 'ar-KW',
+          navHome: 'الرئيسية', navBills: 'الفواتير', navCalendar: 'التقويم', navShops: 'المصابغ', navItems: 'المواد',
+          newBill: 'فاتورة جديدة', billFromMsg: 'فاتورة رسالة/صوت', addShop: 'إضافة مصبغة', aiAssistant: 'المساعد الذكي',
+          todaySales: 'مبيعات اليوم', yearSales: 'مبيعات السنة', pendingBalance: 'الرصيد المتبقي', lowStock: 'مخزون منخفض',
+          restockAlert: 'تنبيه نقص المخزون', viewItems: 'فحص المخزون', activeDeliveries: 'التوصيلات الحالية',
+          viewAll: 'عرض الكل', pendingCollections: 'تحصيلات معلقة (بالحساب)', tapRecordPay: 'اضغط لتسجيل الدفع كاش / كي نت / ومض',
+          billsAndOrders: 'الفواتير والتوصيلات', deltaBillSub: 'فواتير دلتا بزنس نقداً وبالحساب (سجل سنة+)',
+          today: 'اليوم', laundryShops: 'عملاء المصابغ', shopsPhotoHint: 'صورة واجهة المصبغة للتعرف عليها بسهولة',
+          materialsList: 'المواد والأسعار (د.ك)', materialsSub: 'قائمة 18 مادة — عدّل الأسعار يدوياً أو بالصوت',
+          addItem: 'إضافة مادة', createDeltaBill: 'إنشاء فاتورة دلتا بزنس', selectShop: 'اختر المصبغة *', billDate: 'التاريخ (تلقائي) *',
+          online: 'متصل', offline: 'بدون نت'
+        },
+        ur: {
+          dir: 'rtl', speech: 'ur-PK',
+          navHome: 'ہوم', navBills: 'بلز', navCalendar: 'کیلنڈر', navShops: 'دکانیں', navItems: 'سامان',
+          newBill: 'نیا بل', billFromMsg: 'میسج / وائس بل', addShop: 'لانڈری شامل کریں', aiAssistant: 'AI اسسٹنٹ',
+          todaySales: 'آج کی سیل', yearSales: 'سالانہ سیل', pendingBalance: 'بقایا رقم', lowStock: 'کم اسٹاک',
+          restockAlert: 'اسٹاک کم ہے', viewItems: 'اسٹاک دیکھیں', activeDeliveries: 'باقی ڈیلیوری',
+          viewAll: 'سب دیکھیں', pendingCollections: 'بقایا ادائیگیاں (ادھار)', tapRecordPay: 'کیش / کینیٹ / ومض ادائیگی درج کریں',
+          billsAndOrders: 'بلز اور ڈیلیوری', deltaBillSub: 'ڈیلٹا بزنس کیش / کریڈٹ بل بک (1 سال+ ریکارڈ)',
+          today: 'آج', laundryShops: 'لانڈری کسٹمرز', shopsPhotoHint: 'دکان کی سامنے کی تصویر سے آسانی سے پہچانیں',
+          materialsList: 'مٹیریل اور ریٹس (دینار)', materialsSub: 'آپ کی 18 آئٹمز — ریٹ ہاتھ سے یا آواز سے بدلیں',
+          addItem: 'آئٹم شامل کریں', createDeltaBill: 'نیا ڈیلٹا بزنس بل', selectShop: 'لانڈری منتخب کریں *', billDate: 'تاریخ (خودکار) *',
+          online: 'آن لائن', offline: 'آف لائن'
+        },
+        hi: {
+          dir: 'ltr', speech: 'hi-IN',
+          navHome: 'होम', navBills: 'बिल', navCalendar: 'कैलेंडर', navShops: 'दुकानें', navItems: 'सामान',
+          newBill: 'नया बिल', billFromMsg: 'मैसेज / वॉइस बिल', addShop: 'लॉन्ड्री जोड़ें', aiAssistant: 'AI असिस्टेंट',
+          todaySales: 'आज की बिक्री', yearSales: '12 माह की बिक्री', pendingBalance: 'बकाया राशि', lowStock: 'कम स्टॉक',
+          restockAlert: 'स्टॉक कम है', viewItems: 'स्टॉक देखें', activeDeliveries: 'पेंडिंग डिलीवरी',
+          viewAll: 'सभी देखें', pendingCollections: 'बकाया वसूली (उधार)', tapRecordPay: 'कैश / KNET / WAMD भुगतान दर्ज करें',
+          billsAndOrders: 'बिल और डिलीवरी', deltaBillSub: 'डेल्टा बिज़नेस कैश/क्रेडिट बिल (1+ साल डेटा)',
+          today: 'आज', laundryShops: 'लॉन्ड्री ग्राहक', shopsPhotoHint: 'दुकान की सामने की फोटो से आसानी से पहचानें',
+          materialsList: 'सामग्री और रेट (K.D.)', materialsSub: 'आपकी 18 सामग्री — रेट हाथ से या वॉइस से बदलें',
+          addItem: 'आइटम जोड़ें', createDeltaBill: 'नया डेल्टा बिज़नेस बिल', selectShop: 'लॉन्ड्री चुनें *', billDate: 'तारीख (ऑटो) *',
+          online: 'ऑनलाइन', offline: 'ऑफलाइन'
+        },
+        bn: {
+          dir: 'ltr', speech: 'bn-BD',
+          navHome: 'হোম', navBills: 'বিল', navCalendar: 'ক্যালেন্ডার', navShops: 'দোকান', navItems: 'মালামাল',
+          newBill: 'নতুন বিল', billFromMsg: 'মেসেজ / ভয়েস বিল', addShop: 'লন্ড্রি যোগ করুন', aiAssistant: 'AI অ্যাসিস্ট্যান্ট',
+          todaySales: 'আজকের বিক্রি', yearSales: '১২ মাসের বিক্রি', pendingBalance: 'বকেয়া টাকা', lowStock: 'কম স্টক',
+          restockAlert: 'স্টক সতর্কতা', viewItems: 'স্টক দেখুন', activeDeliveries: 'বাকি ডেলিভারি',
+          viewAll: 'সব দেখুন', pendingCollections: 'বকেয়া আদায় (বাকি)', tapRecordPay: 'ক্যাশ / KNET / WAMD পেমেন্ট যোগ করুন',
+          billsAndOrders: 'বিল ও ডেলিভারি', deltaBillSub: 'ডেল্টা বিজনেস ক্যাশ/ক্রেডিট বিল (১+ বছর ডেটা)',
+          today: 'আজ', laundryShops: 'লন্ড্রি কাস্টমার', shopsPhotoHint: 'দোকানের সামনের ছবি দেখে সহজে চিনুন',
+          materialsList: 'মালামাল ও দাম (K.D.)', materialsSub: 'আপনার ১৮টি আইটেম — দাম হাতে বা ভয়েসে বদলান',
+          addItem: 'আইটেম যোগ', createDeltaBill: 'নতুন ডেল্টা বিজনেস বিল', selectShop: 'লন্ড্রি বাছাই করুন *', billDate: 'তারিখ (অটো) *',
+          online: 'অনলাইন', offline: 'অফলাইন'
+        }
+      };
+
+      const BILL_T = {
+        bilingual: {
+          dir: 'ltr',
+          title: 'فاتورة نقداً / بالحساب — Cash/Credit Invoice',
+          date: 'Date', invNo: 'Invoice No.', orderNo: 'Order No.', customer: "Customer's Name",
+          phone: 'Phone No.', address: 'Address', contact: 'Contact Person',
+          partNo: 'PART No.', particulars: 'PARTICULARS', qty: 'QTY.',
+          unitPrice: 'UNIT PRICE', totalAmount: 'TOTAL AMOUNT', kd: 'K.D.', fils: 'Fils',
+          total: 'TOTAL :', receiverName: "Receiver's Name :", receiverSign: "Receiver's Sign.",
+          civilId: 'Civil I.D. No.', soldBy: 'Sold By:',
+          terms1: 'البضاعة المباعة لا ترد ولا تستبدل — Goods once sold are not taken back or exchanged',
+          terms2: 'أوافق على ما جاء وتعهد بالدفع خلال {d} يوم — Accepted & Promise to pay within {d} days from date of invoice',
+          paidStamp: 'PAID', unpaidStamp: 'UNPAID'
+        },
+        en: {
+          dir: 'ltr',
+          title: 'Cash / Credit Invoice',
+          date: 'Date', invNo: 'Invoice No.', orderNo: 'Order No.', customer: "Customer's Name",
+          phone: 'Phone No.', address: 'Address', contact: 'Contact Person',
+          partNo: 'No.', particulars: 'PARTICULARS', qty: 'QTY.',
+          unitPrice: 'UNIT PRICE', totalAmount: 'TOTAL AMOUNT', kd: 'K.D.', fils: 'Fils',
+          total: 'TOTAL :', receiverName: "Receiver's Name :", receiverSign: "Receiver's Sign.",
+          civilId: 'Civil I.D. No.', soldBy: 'Sold By:',
+          terms1: 'Goods once sold are not taken back or exchanged.',
+          terms2: 'Accepted & Promise to pay within {d} days from date of invoice.',
+          paidStamp: 'PAID', unpaidStamp: 'UNPAID'
+        },
+        ar: {
+          dir: 'rtl',
+          title: 'فاتورة نقداً / بالحساب',
+          date: 'التاريخ', invNo: 'رقم الفاتورة', orderNo: 'رقم الطلب', customer: 'اسم العميل',
+          phone: 'رقم الهاتف', address: 'العنوان', contact: 'الشخص المسؤول',
+          partNo: 'م', particulars: 'البيان / الصنف', qty: 'الكمية',
+          unitPrice: 'سعر الوحدة', totalAmount: 'المبلغ الإجمالي', kd: 'د.ك', fils: 'فلس',
+          total: 'المجموع :', receiverName: 'اسم المستلم :', receiverSign: 'توقيع المستلم :',
+          civilId: 'الرقم المدني :', soldBy: 'البائع :',
+          terms1: 'البضاعة المباعة لا ترد ولا تستبدل.',
+          terms2: 'أوافق على ما جاء وأتعهد بالدفع خلال {d} يوم من تاريخ الفاتورة.',
+          paidStamp: 'مدفوع', unpaidStamp: 'غير مدفوع'
+        },
+        ur: {
+          dir: 'rtl',
+          title: 'کیش / کریڈٹ انوائس (بل)',
+          date: 'تاریخ', invNo: 'بل نمبر', orderNo: 'آرڈر نمبر', customer: 'کسٹمر کا نام',
+          phone: 'فون نمبر', address: 'پتہ', contact: 'رابطہ شخص',
+          partNo: 'نمبر', particulars: 'تفصیلِ سامان', qty: 'تعداد',
+          unitPrice: 'فی یونٹ ریٹ', totalAmount: 'کل رقم', kd: 'دینار', fils: 'فلس',
+          total: 'کل ٹوٹل :', receiverName: 'وصول کنندہ :', receiverSign: 'دستخط :',
+          civilId: 'سول آئی ڈی :', soldBy: 'فروخت کنندہ :',
+          terms1: 'فروخت شدہ مال واپس یا تبدیل نہیں ہوگا۔',
+          terms2: 'میں بل کی تاریخ سے {d} دن کے اندر ادائیگی کا پابند ہوں۔',
+          paidStamp: 'ادائیگی مکمل', unpaidStamp: 'بقایا / UNPAID'
+        },
+        hi: {
+          dir: 'ltr',
+          title: 'कैश / क्रेडिट इनवॉइस (बिल)',
+          date: 'तारीख', invNo: 'बिल नंबर', orderNo: 'ऑर्डर नंबर', customer: 'ग्राहक का नाम',
+          phone: 'फ़ोन नंबर', address: 'पता', contact: 'संपर्क व्यक्ति',
+          partNo: 'क्र.', particulars: 'सामग्री विवरण', qty: 'मात्रा',
+          unitPrice: 'इकाई दर', totalAmount: 'कुल राशि', kd: 'K.D.', fils: 'फिल्स',
+          total: 'कुल योग :', receiverName: 'प्राप्तकर्ता का नाम :', receiverSign: 'हस्ताक्षर :',
+          civilId: 'सिविल आईडी :', soldBy: 'विक्रेता :',
+          terms1: 'बिका हुआ माल वापस या बदला नहीं जाएगा।',
+          terms2: 'बिल की तारीख से {d} दिनों के भीतर भुगतान करने का वचन।',
+          paidStamp: 'PAID / भुगतान', unpaidStamp: 'UNPAID / बकाया'
+        },
+        bn: {
+          dir: 'ltr',
+          title: 'ক্যাশ / ক্রেডিট ইনভয়েস (বিল)',
+          date: 'তারিখ', invNo: 'বিল নং', orderNo: 'অর্ডার নং', customer: 'গ্রাহকের নাম',
+          phone: 'ফোন নং', address: 'ঠিকানা', contact: 'যোগাযোগকারী',
+          partNo: 'নং', particulars: 'মালামালের বিবরণ', qty: 'পরিমাণ',
+          unitPrice: 'একক দর', totalAmount: 'মোট টাকা', kd: 'K.D.', fils: 'ফিলস',
+          total: 'সর্বমোট :', receiverName: 'গ্রহণকারীর নাম :', receiverSign: 'স্বাক্ষর :',
+          civilId: 'সিভিল আইডি :', soldBy: 'বিক্রেতা :',
+          terms1: 'বিক্রিত মাল ফেরত বা পরিবর্তনযোগ্য নয়।',
+          terms2: 'বিলের তারিখ থেকে {d} দিনের মধ্যে পরিশোধের অঙ্গীকার।',
+          paidStamp: 'PAID / পরিশোধিত', unpaidStamp: 'UNPAID / বাকি'
+        }
+      };
+
+      // ================= EXACT 18 MATERIALS LIST + MULTILINGUAL NAMES & ALIASES =================
+      const DEFAULT_MATERIALS = [
+        { id: 'm1', name: 'Hangers', unit: 'Box (500 pcs)', price: 4.500, stock: 28, minStock: 8, aliases: ['hanger', 'hangers', 'علاقة', 'علاقات', 'ہینگر', 'हैंगर', 'হ্যাঙ্গার'], names: { ar: 'علاقات ملابس', ur: 'ہینگرز', hi: 'हैंगर्स', bn: 'হ্যাঙ্গার' } },
+        { id: 'm2', name: 'Superclean Bottle', unit: 'Bottle', price: 2.250, stock: 24, minStock: 8, aliases: ['superclean bottle', 'super clean bottle', 'superclean btl', 'سوبر كلين عبوة'], names: { ar: 'سوبر كلين (عبوة)', ur: 'سپر کلین بوتل', hi: 'सुपरक्लीन बोतल', bn: 'সুপারক্লিন বোতল' } },
+        { id: 'm3', name: 'Superclean Box', unit: 'Box / Carton', price: 8.500, stock: 12, minStock: 5, aliases: ['superclean box', 'super clean box', 'سوبر كلين كرتون'], names: { ar: 'سوبر كلين (كرتون)', ur: 'سپر کلین باکس', hi: 'सुपरक्लीन बॉक्स', bn: 'সুপারক্লিন বক্স' } },
+        { id: 'm4', name: 'Foamless Spray Nisha', unit: 'Bottle / Can', price: 1.750, stock: 30, minStock: 10, aliases: ['foamless', 'spray nisha', 'foamless spray nisha', 'foamless nisha', 'نشا بخاخ'], names: { ar: 'نشا بخاخ بدون رغوة', ur: 'فوم لیس اسپرے نشا', hi: 'फोमलेस स्प्रे निशा', bn: 'ফোমলেস স্প্রে নিশা' } },
+        { id: 'm5', name: 'Bravo Nisha', unit: 'Gallon / Bag', price: 3.500, stock: 18, minStock: 6, aliases: ['bravo', 'bravo nisha', 'nisha', 'نشا برافو', 'نشا', 'نشاستہ', 'निशा'], names: { ar: 'نشا برافو', ur: 'برافو نشا', hi: 'ब्रावो निशा', bn: 'ব্রাভো নিশা' } },
+        { id: 'm6', name: 'Burmol', unit: 'Tin / Bottle', price: 2.500, stock: 6, minStock: 8, aliases: ['burmol', 'bormol', 'بورمول', 'برمول', 'बुरमोल', 'বুরমল'], names: { ar: 'بورمول مزيل بقع', ur: 'برمول', hi: 'बुरमोल', bn: 'বুরমল' } },
+        { id: 'm7', name: 'Targo', unit: 'Bottle', price: 3.250, stock: 14, minStock: 6, aliases: ['targo', 'تارجو', 'ٹارگو', 'टार्गो', 'টার্গো'], names: { ar: 'تارجو مزيل بقع', ur: 'ٹارگو', hi: 'टार्गो', bn: 'টার্গো' } },
+        { id: 'm8', name: 'Saboon', unit: '20kg Bag / Drum', price: 6.000, stock: 35, minStock: 10, aliases: ['saboon', 'sabbon', 'sabun', 'soap', 'detergent', 'صابون', 'صابن', 'साबुन', 'সাবান'], names: { ar: 'صابون غسيل', ur: 'صابن', hi: 'साबुन (सबून)', bn: 'সাবান (সাবুন)' } },
+        { id: 'm9', name: 'Kiss Small', unit: 'Roll / Bundle', price: 2.000, stock: 26, minStock: 8, aliases: ['kiss small', 'small kiss', 'chota kiss', 'كيس صغير', 'چھوٹا کیس', 'छोटा किस'], names: { ar: 'كيس نايلون صغير', ur: 'کیس چھوٹا', hi: 'किस स्मॉल (नायलॉन)', bn: 'কিস ছোট' } },
+        { id: 'm10', name: 'Big Kiss', unit: 'Roll / Bundle', price: 3.500, stock: 20, minStock: 8, aliases: ['big kiss', 'kiss big', 'bada kiss', 'كيس كبير', 'بڑا کیس', 'बड़ा किस'], names: { ar: 'كيس نايلون كبير', ur: 'بگ کیس', hi: 'बिग किस (नायलॉन)', bn: 'বিগ কিস' } },
+        { id: 'm11', name: 'Colorox', unit: 'Gallon / Carton', price: 3.750, stock: 22, minStock: 8, aliases: ['colorox', 'clorox', 'bleach', 'كلوركس', 'کلورکس', 'क्लोरॉक्स', 'ক্লোরক্স'], names: { ar: 'كلوركس مبيض', ur: 'کلورکس', hi: 'क्लोरॉक्स', bn: 'ক্লোরক্স' } },
+        { id: 'm12', name: 'Quennix', unit: 'Bottle', price: 3.000, stock: 11, minStock: 5, aliases: ['quennix', 'quenix', 'كوينكس', 'کوینکس', 'क्वेनिक्स'], names: { ar: 'كوينكس', ur: 'کوینکس', hi: 'क्वेनिक्स', bn: 'কুয়েনিক্স' } },
+        { id: 'm13', name: 'Press Pad 42 inch', unit: 'Piece', price: 7.500, stock: 4, minStock: 5, aliases: ['press pad 42', '42 inch', 'pad 42', '42inch', 'لباد مكواة 42'], names: { ar: 'لباد مكواة 42 بوصة', ur: 'پریس پیڈ 42 انچ', hi: 'प्रेस पैड 42 इंच', bn: 'প্রেস প্যাড ৪২ ইঞ্চি' } },
+        { id: 'm14', name: 'Press Pad 43 inch', unit: 'Piece', price: 8.000, stock: 7, minStock: 5, aliases: ['press pad 43', '43 inch', 'pad 43', '43inch', 'لباد مكواة 43'], names: { ar: 'لباد مكواة 43 بوصة', ur: 'پریس پیڈ 43 انچ', hi: 'प्रेस पैड 43 इंच', bn: 'প্রেস প্যাড ৪৩ ইঞ্চি' } },
+        { id: 'm15', name: 'Soda', unit: '25kg Bag', price: 4.250, stock: 16, minStock: 6, aliases: ['soda', 'washing soda', 'صودا', 'سوڈا', 'सोडा', 'সোডা'], names: { ar: 'صودا غسيل', ur: 'سوڈا', hi: 'सोडा', bn: 'সোডা' } },
+        { id: 'm16', name: 'Trouser Guards', unit: 'Box', price: 3.250, stock: 15, minStock: 6, aliases: ['trouser guards', 'trouser guard', 'guards', 'حافظات بنطلون', 'ٹراؤزر گارڈ'], names: { ar: 'حافظات بنطلون', ur: 'ٹراؤزر گارڈز', hi: 'ट्राउज़र गार्ड्स', bn: 'ট্রাউজার গার্ডস' } },
+        { id: 'm17', name: 'Ribbons', unit: 'Roll / Pack', price: 1.500, stock: 25, minStock: 8, aliases: ['ribbons', 'ribbon', 'شرائط', 'ربن', 'रिबन', 'রিবন'], names: { ar: 'شرائط (ريبون)', ur: 'ربنز', hi: 'रिबन', bn: 'রিবন' } },
+        { id: 'm18', name: 'Comfort', unit: 'Gallon / Carton', price: 4.000, stock: 19, minStock: 8, aliases: ['comfort', 'softener', 'كمفورت', 'کمفرٹ', 'कम्फर्ट', 'কমফোর্ট'], names: { ar: 'كمفورت منعم ملابس', ur: 'کمفرٹ', hi: 'कम्फर्ट', bn: 'কমফোর্ট' } }
+      ];
+
+      // ================= KUWAIT AUTO DATE HELPERS =================
+      function getKuwaitNow() {
+        try {
+          const now = new Date();
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Kuwait',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', hour12: true
+          }).formatToParts(now);
+          const map = {};
+          parts.forEach(p => { map[p.type] = p.value; });
+          return {
+            iso: `${map.year}-${map.month}-${map.day}`,
+            year: parseInt(map.year, 10),
+            month: parseInt(map.month, 10) - 1,
+            day: parseInt(map.day, 10),
+            timeStr: `${map.hour}:${map.minute} ${map.dayPeriod || ''}`.trim()
+          };
+        } catch (e) {
+          const d = new Date();
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          return { iso: `${y}-${m}-${day}`, year: y, month: d.getMonth(), day: d.getDate(), timeStr: d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
+        }
+      }
+
+      function offsetKuwaitDate(days) {
+        const kw = getKuwaitNow();
+        const d = new Date(kw.year, kw.month, kw.day + days);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function splitKD(amount) {
+        const safe = Math.max(0, Number(amount) || 0);
+        const fixed = safe.toFixed(3);
+        const parts = fixed.split('.');
+        return { kd: parts[0], fils: parts[1] };
+      }
+
+      function fmtKD(amount) {
+        return `${(Number(amount) || 0).toFixed(3)} KD`;
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // ================= INDEXEDDB (1+ YEAR PHONE STORAGE) + LOCALSTORAGE FALLBACK =================
+      const DB_NAME = 'DeltaBusinessKW_DB';
+      const STORE_NAME = 'appState';
+      const LS_KEY = 'delta_business_kw_fallback_v1';
+
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveToPhoneStorage(dataObj) {
+        try {
+          const db = await openIDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(dataObj, 'main');
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+        try {
+          // Lightweight backup without large audio blobs
+          const slim = { ...dataObj, bills: dataObj.bills.map(b => ({ ...b, audioData: '' })) };
+          localStorage.setItem(LS_KEY, JSON.stringify(slim));
+        } catch (e) {}
+      }
+
+      async function loadFromPhoneStorage() {
+        try {
+          const db = await openIDB();
+          const val = await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get('main');
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          if (val && Array.isArray(val.materials) && Array.isArray(val.shops) && Array.isArray(val.bills)) {
+            return val;
+          }
+        } catch (e) {}
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.materials)) return parsed;
+          }
+        } catch (e) {}
+        return getSeedState();
+      }
+
+      function getSeedState() {
+        const today = getKuwaitNow().iso;
+        return {
+          uiLang: 'en',
+          nextSerial: 335,
+          materials: JSON.parse(JSON.stringify(DEFAULT_MATERIALS)),
+          shops: [
+            { id: 's1', name: 'Al-Noor Express Laundry', contact: 'Abu Khaled', phone: '+965 9912 4401', area: 'Fahaheel', address: 'Block 7, Al Dabbous St', regularNote: 'Weekly: 4 Saboon, 2 Colorox, 2 Comfort, 1 Big Kiss', photo: '' },
+            { id: 's2', name: 'Gulf Star Dry Cleaners', contact: 'Ramesh', phone: '+965 6641 2289', area: 'Mangaf', address: 'Block 4, Coastal Road', regularNote: 'Bi-weekly: 3 Hangers, 2 Burmol, 1 Targo, 2 Bravo Nisha', photo: '' },
+            { id: 's3', name: 'Pearl White Laundry', contact: 'Faisal', phone: '+965 5523 8910', area: 'Hawalli', address: 'Block 4, Beirut St', regularNote: 'Weekly: 3 Saboon, 2 Kiss Small, 1 Soda', photo: '' },
+            { id: 's4', name: 'Royal Press & Steam', contact: 'Imran', phone: '+965 9734 1120', area: 'Salmiya', address: 'Block 10, Salem Al-Mubarak St', regularNote: 'Monthly: 2 Press Pad 42 inch, 4 Hangers, 2 Trouser Guards', photo: '' }
+          ],
+          bills: [
+            {
+              id: 'b-332', serialNo: '0332', orderNo: 'ORD-88', shopId: 's1', date: today,
+              billType: 'Credit', status: 'Pending', promiseDays: 15,
+              receiverName: 'Abu Khaled', civilId: '', soldBy: 'Zafar Kazi',
+              items: [
+                { matId: 'm8', name: 'Saboon', qty: 4, unitPrice: 6.000 },
+                { matId: 'm11', name: 'Colorox', qty: 2, unitPrice: 3.750 },
+                { matId: 'm18', name: 'Comfort', qty: 2, unitPrice: 4.000 },
+                { matId: 'm10', name: 'Big Kiss', qty: 1, unitPrice: 3.500 }
+              ],
+              total: 43.000, paid: 0, payments: [], sourceText: '', audioData: ''
+            },
+            {
+              id: 'b-333', serialNo: '0333', orderNo: 'ORD-89', shopId: 's2', date: offsetKuwaitDate(-1),
+              billType: 'Credit', status: 'Delivered', promiseDays: 10,
+              receiverName: 'Ramesh', civilId: '', soldBy: 'Zafar Kazi',
+              items: [
+                { matId: 'm1', name: 'Hangers', qty: 3, unitPrice: 4.500 },
+                { matId: 'm6', name: 'Burmol', qty: 2, unitPrice: 2.500 },
+                { matId: 'm7', name: 'Targo', qty: 1, unitPrice: 3.250 }
+              ],
+              total: 21.750, paid: 10.000,
+              payments: [{ date: offsetKuwaitDate(-1), amount: 10.000, method: 'KNET', note: 'Part payment' }],
+              sourceText: '', audioData: ''
+            },
+            {
+              id: 'b-334', serialNo: '0334', orderNo: 'ORD-90', shopId: 's3', date: offsetKuwaitDate(-3),
+              billType: 'Cash', status: 'Delivered', promiseDays: 0,
+              receiverName: 'Faisal', civilId: '', soldBy: 'Zafar Kazi',
+              items: [
+                { matId: 'm8', name: 'Saboon', qty: 3, unitPrice: 6.000 },
+                { matId: 'm9', name: 'Kiss Small', qty: 2, unitPrice: 2.000 },
+                { matId: 'm15', name: 'Soda', qty: 1, unitPrice: 4.250 }
+              ],
+              total: 26.250, paid: 26.250,
+              payments: [{ date: offsetKuwaitDate(-3), amount: 26.250, method: 'Cash', note: 'Paid cash' }],
+              sourceText: '', audioData: ''
+            }
+          ]
+        };
+      }
+
+      // ================= APP STATE =================
+      let state = getSeedState();
+      let currentTab = 'home';
+      let billFilter = 'all';
+      let calViewYear = getKuwaitNow().year;
+      let calViewMonth = getKuwaitNow().month;
+      let calSelectedISO = getKuwaitNow().iso;
+      let activeInvoiceId = null;
+      let pendingVoiceAudioData = '';
+      let pendingSourceText = '';
+      let toastTimer = null;
+
+      // ================= UI HELPERS =================
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      function copyToClipboard(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Copy failed'); }
+        document.body.removeChild(ta);
+      }
+
+      function getShop(id) {
+        return state.shops.find(s => s.id === id) || { name: 'Walk-in Laundry', area: 'Kuwait', phone: '', contact: '', address: '', photo: '' };
+      }
+
+      function getPayState(bill) {
+        const due = Math.max(0, +(bill.total - bill.paid).toFixed(3));
+        if (due <= 0.001) return 'Paid';
+        if (bill.paid > 0.001) return 'Partial';
+        return 'Unpaid';
+      }
+
+      function getLocalizedMatName(mat, lang) {
+        if (!mat) return '';
+        if (lang === 'en' || lang === 'bilingual') {
+          return lang === 'bilingual' && mat.names && mat.names.ar ? `${mat.name} / ${mat.names.ar}` : mat.name;
+        }
+        return (mat.names && mat.names[lang]) ? `${mat.names[lang]} (${mat.name})` : mat.name;
+      }
+
+      function applyLanguage() {
+        const lang = state.uiLang || 'en';
+        const dict = UI_T[lang] || UI_T.en;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+        document.getElementById('uiLangSelect').value = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        updateOnlinePill();
+      }
+
+      function updateOnlinePill() {
+        const pill = document.getElementById('onlineStatusPill');
+        const txt = document.getElementById('onlineStatusText');
+        const dict = UI_T[state.uiLang] || UI_T.en;
+        const isOnline = navigator.onLine !== false;
+        pill.classList.toggle('offline', !isOnline);
+        txt.textContent = isOnline ? dict.online : dict.offline;
+      }
+
+      function updateAutoClock() {
+        const kw = getKuwaitNow();
+        document.getElementById('topClockLine').textContent = `Zafar Kazi • ${kw.iso} ${kw.timeStr}`;
+      }
+
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        document.querySelectorAll('.bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === tab));
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function persistAndRender() {
+        saveToPhoneStorage(state);
+        renderAll();
+      }
+
+      function renderAll() {
+        if (currentTab === 'home') renderHome();
+        if (currentTab === 'bills') renderBills();
+        if (currentTab === 'calendar') renderCalendar();
+        if (currentTab === 'shops') renderShops();
+        if (currentTab === 'items') renderItems();
+      }
+
+      // ================= RENDER HOME =================
+      function renderHome() {
+        const kw = getKuwaitNow();
+        document.getElementById('homeDateLabel').textContent = `Kuwait Date: ${kw.iso}`;
+
+        const todayBills = state.bills.filter(b => b.date === kw.iso);
+        const todaySales = todayBills.reduce((s, b) => s + b.total, 0);
+
+        const cutoff = offsetKuwaitDate(-365);
+        const yearBills = state.bills.filter(b => b.date >= cutoff);
+        const yearSales = yearBills.reduce((s, b) => s + b.total, 0);
+        const yearCollected = yearBills.reduce((s, b) => s + b.paid, 0);
+
+        const openBills = state.bills.filter(b => getPayState(b) !== 'Paid');
+        const pendingTotal = openBills.reduce((s, b) => s + Math.max(0, b.total - b.paid), 0);
+        const lowItems = state.materials.filter(m => m.stock <= m.minStock);
+
+        document.getElementById('kpiTodaySales').textContent = fmtKD(todaySales);
+        document.getElementById('kpiTodayCount').textContent = `${todayBills.length} bill${todayBills.length === 1 ? '' : 's'} today`;
+        document.getElementById('kpiYearSales').textContent = fmtKD(yearSales);
+        document.getElementById('kpiYearCollected').textContent = `${fmtKD(yearCollected)} collected`;
+        document.getElementById('kpiPendingTotal').textContent = fmtKD(pendingTotal);
+        document.getElementById('kpiPendingCount').textContent = `${openBills.length} open bill${openBills.length === 1 ? '' : 's'}`;
+        document.getElementById('kpiLowStockCount').textContent = lowItems.length;
+        document.getElementById('kpiTotalMaterials').textContent = `${state.materials.length} materials`;
+
+        const alertCard = document.getElementById('lowStockAlertCard');
+        if (lowItems.length > 0) {
+          alertCard.style.display = 'block';
+          document.getElementById('lowStockAlertText').textContent = lowItems.map(i => `${i.name} (${i.stock} left)`).join(' • ');
+        } else {
+          alertCard.style.display = 'none';
+        }
+
+        const activeDel = state.bills.filter(b => b.status !== 'Delivered');
+        const delHost = document.getElementById('homeDeliveryList');
+        if (activeDel.length === 0) {
+          delHost.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:12px;">All deliveries completed!</div>`;
+        } else {
+          delHost.innerHTML = activeDel.map(b => {
+            const shop = getShop(b.shopId);
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px; background:#f8fafc; border-radius:10px; border:1px solid var(--border);">
+                <div style="min-width:0;">
+                  <div style="font-weight:700; font-size:13px;">#${esc(b.serialNo)} • ${esc(shop.name)}</div>
+                  <div style="font-size:11px; color:var(--muted);">${esc(shop.area)} • ${b.items.length} items • <strong>${fmtKD(b.total)}</strong></div>
+                </div>
+                <div style="display:flex; gap:5px; flex-shrink:0;">
+                  <button data-act="open-inv" data-id="${b.id}" class="btn btn-sm btn-soft">Bill</button>
+                  <button data-act="mark-del" data-id="${b.id}" class="btn btn-sm btn-green">Delivered</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const penHost = document.getElementById('homePendingList');
+        if (openBills.length === 0) {
+          penHost.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:12px;">No pending balances!</div>`;
+        } else {
+          penHost.innerHTML = openBills.slice(0, 6).map(b => {
+            const shop = getShop(b.shopId);
+            const due = Math.max(0, b.total - b.paid);
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px; background:#fffbeb; border-radius:10px; border:1px solid #fde68a;">
+                <div style="min-width:0;">
+                  <div style="font-weight:700; font-size:13px;">${esc(shop.name)}</div>
+                  <div style="font-size:11px; color:#92400e;">Bill #${esc(b.serialNo)} • ${esc(b.date)}</div>
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                  <div style="font-weight:800; font-size:13px; color:var(--amber);">${fmtKD(due)}</div>
+                  <button data-act="open-pay" data-id="${b.id}" class="btn btn-sm btn-green-soft" style="margin-top:3px;">Record Pay</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // ================= RENDER BILLS =================
+      function populateMonthFilter() {
+        const sel = document.getElementById('billMonthFilter');
+        const prev = sel.value || 'all';
+        const months = Array.from(new Set(state.bills.map(b => (b.date || '').slice(0, 7)).filter(Boolean))).sort().reverse();
+        sel.innerHTML = `<option value="all">All Months (1+ Year)</option>` + months.map(m => `<option value="${m}">${m}</option>`).join('');
+        sel.value = months.includes(prev) ? prev : 'all';
+      }
+
+      function renderBills() {
+        populateMonthFilter();
+        const q = (document.getElementById('billSearchInput').value || '').trim().toLowerCase();
+        const mFilter = document.getElementById('billMonthFilter').value;
+
+        const list = state.bills.filter(b => {
+          const ps = getPayState(b);
+          if (mFilter !== 'all' && !b.date.startsWith(mFilter)) return false;
+          if (billFilter === 'Pending' && b.status !== 'Pending') return false;
+          if (billFilter === 'Delivered' && b.status !== 'Delivered') return false;
+          if (billFilter === 'Unpaid' && ps === 'Paid') return false;
+          if (billFilter === 'Paid' && ps !== 'Paid') return false;
+          if (!q) return true;
+          const shop = getShop(b.shopId);
+          return b.serialNo.toLowerCase().includes(q) || shop.name.toLowerCase().includes(q) || shop.area.toLowerCase().includes(q) || b.items.some(i => i.name.toLowerCase().includes(q));
+        });
+
+        const host = document.getElementById('billsList');
+        if (list.length === 0) {
+          host.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); padding:28px;">No bills found for this filter.</div>`;
+          return;
+        }
+
+        host.innerHTML = list.map(b => renderBillCardHTML(b)).join('');
+      }
+
+      function renderBillCardHTML(b) {
+        const shop = getShop(b.shopId);
+        const ps = getPayState(b);
+        const due = Math.max(0, b.total - b.paid);
+        const payBadge = ps === 'Paid' ? 'badge-green' : ps === 'Partial' ? 'badge-amber' : 'badge-red';
+        const delBadge = b.status === 'Delivered' ? 'badge-green' : 'badge-blue';
+        return `
+          <div class="bill-card">
+            <div class="bill-card-top">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+                  <strong style="font-size:14px;">${esc(shop.name)}</strong>
+                  <span class="badge badge-gray">#${esc(b.serialNo)}</span>
+                  <span class="badge ${delBadge}">${esc(b.status)}</span>
+                  <span class="badge ${payBadge}">${ps}</span>
+                </div>
+                <div style="font-size:12px; color:var(--muted); margin-top:3px;">
+                  ${esc(b.date)} • ${esc(shop.area)} • ${esc(b.billType)}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:16px; font-weight:800;">${fmtKD(b.total)}</div>
+                ${due > 0.001 ? `<div style="font-size:11px; color:var(--amber); font-weight:700;">Due: ${fmtKD(due)}</div>` : `<div style="font-size:11px; color:var(--green); font-weight:700;">Settled</div>`}
+              </div>
+            </div>
+            <div style="margin-top:8px; font-size:12px; color:#334155; background:#f8fafc; padding:8px; border-radius:8px;">
+              ${b.items.map(it => `<div><strong>${it.qty}x</strong> ${esc(it.name)} — ${fmtKD(it.qty * it.unitPrice)}</div>`).join('')}
+            </div>
+            <div class="bill-card-actions">
+              <button data-act="open-inv" data-id="${b.id}" class="btn btn-sm btn-primary">Print / View Bill</button>
+              <button data-act="wa-bill" data-id="${b.id}" class="btn btn-sm btn-green-soft">WhatsApp</button>
+              ${ps !== 'Paid' ? `<button data-act="open-pay" data-id="${b.id}" class="btn btn-sm btn-amber">Pay</button>` : ''}
+              ${b.status !== 'Delivered' ? `<button data-act="mark-del" data-id="${b.id}" class="btn btn-sm btn-soft">Mark Delivered</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ================= RENDER CALENDAR =================
+      function renderCalendar() {
+        const kw = getKuwaitNow();
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        document.getElementById('calMonthTitle').textContent = `${monthNames[calViewMonth]} ${calViewYear}`;
+        document.getElementById('calAutoDateNote').textContent = `Today (Kuwait): ${kw.iso}`;
+
+        const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        document.getElementById('calDowRow').innerHTML = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+        const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+
+        let html = '';
+        for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const dayBills = state.bills.filter(b => b.date === iso);
+          const hasPaid = dayBills.some(b => getPayState(b) === 'Paid');
+          const hasUnpaid = dayBills.some(b => getPayState(b) !== 'Paid');
+          const cls = ['cal-day'];
+          if (iso === kw.iso) cls.push('today');
+          if (iso === calSelectedISO) cls.push('selected');
+          html += `
+            <button type="button" class="${cls.join(' ')}" data-act="cal-select" data-date="${iso}">
+              <span>${d}</span>
+              <span class="cal-dots">
+                ${hasPaid ? '<span class="cal-dot bill"></span>' : ''}
+                ${hasUnpaid ? '<span class="cal-dot unpaid"></span>' : ''}
+              </span>
+            </button>
+          `;
+        }
+        document.getElementById('calDaysGrid').innerHTML = html;
+
+        const selBills = state.bills.filter(b => b.date === calSelectedISO);
+        const selSum = selBills.reduce((s, b) => s + b.total, 0);
+        document.getElementById('calSelectedDateTitle').textContent = `Date: ${calSelectedISO}`;
+        document.getElementById('calSelectedDateSummary').textContent = `${selBills.length} bill${selBills.length === 1 ? '' : 's'} • Total ${fmtKD(selSum)}`;
+
+        const selHost = document.getElementById('calSelectedBillsList');
+        if (selBills.length === 0) {
+          selHost.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:14px;">No bills recorded on ${esc(calSelectedISO)}.</div>`;
+        } else {
+          selHost.innerHTML = selBills.map(b => renderBillCardHTML(b)).join('');
+        }
+      }
+
+      // ================= RENDER SHOPS (WITH SMALL FRONT PHOTO) =================
+      function renderShops() {
+        const q = (document.getElementById('shopSearchInput').value || '').trim().toLowerCase();
+        const area = document.getElementById('shopAreaFilter').value;
+
+        const list = state.shops.filter(s => {
+          if (area !== 'all' && s.area !== area) return false;
+          if (!q) return true;
+          return s.name.toLowerCase().includes(q) || s.contact.toLowerCase().includes(q) || s.phone.toLowerCase().includes(q) || s.area.toLowerCase().includes(q);
+        });
+
+        const host = document.getElementById('shopsGrid');
+        if (list.length === 0) {
+          host.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); padding:28px;">No laundry shops found.</div>`;
+          return;
+        }
+
+        host.innerHTML = list.map(s => {
+          const shopBills = state.bills.filter(b => b.shopId === s.id);
+          const due = shopBills.reduce((sum, b) => sum + Math.max(0, b.total - b.paid), 0);
+          const thumbHtml = s.photo
+            ? `<img src="${s.photo}" alt="${esc(s.name)}" class="shop-thumb" data-act="preview-photo" data-id="${s.id}" />`
+            : `<div class="shop-thumb-placeholder" data-act="edit-shop" data-id="${s.id}">📷<br/>Add Front<br/>Photo</div>`;
+
+          return `
+            <div class="shop-card">
+              <div class="shop-header">
+                ${thumbHtml}
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:800; font-size:14px;">${esc(s.name)}</div>
+                  <div style="font-size:12px; color:var(--muted);">${esc(s.contact)} • ${esc(s.phone)}</div>
+                  <div style="font-size:11px; color:#334155; margin-top:2px;">📍 <strong>${esc(s.area)}</strong>${s.address ? ` — ${esc(s.address)}` : ''}</div>
+                  <div style="margin-top:5px; display:flex; gap:6px; flex-wrap:wrap;">
+                    <span class="badge badge-gray">${shopBills.length} bills</span>
+                    <span class="badge ${due > 0.001 ? 'badge-amber' : 'badge-green'}">${due > 0.001 ? 'Due: ' + fmtKD(due) : 'No Due'}</span>
+                  </div>
+                </div>
+              </div>
+              ${s.regularNote ? `<div style="padding:0 12px 8px; font-size:11px; color:var(--muted);">Regular: ${esc(s.regularNote)}</div>` : ''}
+              <div style="display:flex; gap:6px; padding:10px 12px; background:#f8fafc; border-top:1px solid #f1f5f9;">
+                <button data-act="bill-for-shop" data-id="${s.id}" class="btn btn-sm btn-primary" style="flex:1;">+ New Bill</button>
+                <button data-act="edit-shop" data-id="${s.id}" class="btn btn-sm btn-soft">Edit / Photo</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ================= RENDER MATERIALS =================
+      function renderItems() {
+        const q = (document.getElementById('itemSearchInput').value || '').trim().toLowerCase();
+        const list = state.materials.filter(m => !q || m.name.toLowerCase().includes(q) || (m.aliases || []).some(a => a.includes(q)));
+        const host = document.getElementById('itemsGrid');
+
+        host.innerHTML = list.map((m, idx) => {
+          const isLow = m.stock <= m.minStock;
+          const sp = splitKD(m.price);
+          return `
+            <div class="item-card ${isLow ? 'low' : ''}">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <div style="font-size:11px; color:var(--muted); font-weight:700;">#${idx + 1} • ${esc(m.unit)}</div>
+                  <div style="font-weight:800; font-size:15px;">${esc(m.name)}</div>
+                  <div style="font-size:12px; color:var(--primary); font-weight:700; margin-top:2px;">${sp.kd} K.D. ${sp.fils} Fils</div>
+                </div>
+                <span class="badge ${isLow ? 'badge-red' : 'badge-green'}">${m.stock} in stock</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; border-top:1px solid #f1f5f9; padding-top:8px;">
+                <div style="display:flex; gap:5px;">
+                  <button data-act="adj-stock" data-id="${m.id}" data-delta="-1" class="btn btn-sm btn-soft">−1</button>
+                  <button data-act="adj-stock" data-id="${m.id}" data-delta="5" class="btn btn-sm btn-blue-soft">+5</button>
+                </div>
+                <button data-act="edit-item" data-id="${m.id}" class="btn btn-sm btn-soft">Edit Price</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ================= BILL FORM MODAL =================
+      function openBillFormModal(opts = {}) {
+        const sel = document.getElementById('bfShopSelect');
+        sel.innerHTML = state.shops.map(s => `<option value="${s.id}">${esc(s.name)} (${esc(s.area)})</option>`).join('');
+        if (opts.shopId) sel.value = opts.shopId;
+
+        document.getElementById('bfDateInput').value = opts.date || getKuwaitNow().iso;
+        document.getElementById('bfTypeSelect').value = 'Credit';
+        document.getElementById('bfOrderNoInput').value = '';
+        document.getElementById('bfPromiseDaysInput').value = '15';
+        document.getElementById('bfReceiverName').value = '';
+        document.getElementById('bfCivilId').value = '';
+        document.getElementById('bfPaidNowInput').value = '0';
+        document.getElementById('bfSoldByInput').value = 'Zafar Kazi';
+
+        const vnBox = document.getElementById('bfVoiceNotePreview');
+        if (opts.sourceText || opts.audioData) {
+          pendingSourceText = opts.sourceText || '';
+          pendingVoiceAudioData = opts.audioData || '';
+          vnBox.style.display = 'block';
+          document.getElementById('bfSourceTextPreview').textContent = pendingSourceText ? `Message: "${pendingSourceText}"` : 'Customer voice note attached';
+          const ap = document.getElementById('bfAudioPlayer');
+          if (pendingVoiceAudioData) {
+            ap.src = pendingVoiceAudioData;
+            ap.style.display = 'block';
+          } else {
+            ap.style.display = 'none';
+          }
+        } else {
+          pendingSourceText = '';
+          pendingVoiceAudioData = '';
+          vnBox.style.display = 'none';
+        }
+
+        const rowsHost = document.getElementById('bfRowsContainer');
+        rowsHost.innerHTML = '';
+        if (opts.items && opts.items.length) {
+          opts.items.forEach(it => addBillFormRow(it.matId, it.qty, it.unitPrice));
+        } else {
+          addBillFormRow();
+        }
+        recalcBillForm();
+        openModal('billFormModal');
+      }
+
+      function addBillFormRow(matId, qty, customPrice) {
+        const host = document.getElementById('bfRowsContainer');
+        const row = document.createElement('div');
+        row.className = 'bf-row';
+        row.style.cssText = 'display:grid; grid-template-columns:1.6fr 0.6fr 0.8fr auto; gap:6px; align-items:center;';
+        const firstMat = state.materials.find(m => m.id === matId) || state.materials[0];
+        const priceVal = customPrice !== undefined ? customPrice : (firstMat ? firstMat.price : 0);
+
+        row.innerHTML = `
+          <select class="select bf-mat" style="padding:7px; font-size:12px;">
+            ${state.materials.map(m => `<option value="${m.id}" ${m.id === (firstMat && firstMat.id) ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
+          </select>
+          <input type="number" min="1" value="${qty || 1}" class="input bf-qty" style="padding:7px; font-size:12px; text-align:center;" />
+          <input type="number" step="0.001" min="0" value="${Number(priceVal).toFixed(3)}" class="input bf-price" style="padding:7px; font-size:12px; text-align:right;" />
+          <button type="button" class="btn btn-sm btn-danger-soft bf-del">✕</button>
+        `;
+        host.appendChild(row);
+
+        row.querySelector('.bf-mat').addEventListener('change', () => {
+          const m = state.materials.find(x => x.id === row.querySelector('.bf-mat').value);
+          if (m) row.querySelector('.bf-price').value = m.price.toFixed(3);
+          recalcBillForm();
+        });
+        row.querySelector('.bf-qty').addEventListener('input', recalcBillForm);
+        row.querySelector('.bf-price').addEventListener('input', recalcBillForm);
+        row.querySelector('.bf-del').addEventListener('click', () => {
+          if (host.querySelectorAll('.bf-row').length > 1) {
+            row.remove();
+            recalcBillForm();
+          }
+        });
+        recalcBillForm();
+      }
+
+      function recalcBillForm() {
+        let total = 0;
+        document.querySelectorAll('#bfRowsContainer .bf-row').forEach(r => {
+          const q = Math.max(0, parseInt(r.querySelector('.bf-qty').value, 10) || 0);
+          const p = Math.max(0, parseFloat(r.querySelector('.bf-price').value) || 0);
+          total += q * p;
+        });
+        const sp = splitKD(total);
+        document.getElementById('bfTotalDisplay').textContent = fmtKD(total);
+        document.getElementById('bfTotalFilsSplit').textContent = `${sp.kd} K.D. | ${sp.fils} Fils`;
+      }
+
+      // ================= DELTA BUSINESS INVOICE RENDER & UNIVERSAL PRINT =================
+      function openInvoiceModal(billId) {
+        activeInvoiceId = billId;
+        renderInvoiceSheet();
+        openModal('invoiceModal');
+      }
+
+      function renderInvoiceSheet() {
+        const bill = state.bills.find(b => b.id === activeInvoiceId);
+        if (!bill) return;
+        const shop = getShop(bill.shopId);
+        const lang = document.getElementById('billPrintLangSelect').value;
+        const size = document.getElementById('billPrinterSizeSelect').value;
+        const t = BILL_T[lang] || BILL_T.bilingual;
+        const totSplit = splitKD(bill.total);
+        const isThermal = size !== 'a4';
+
+        const rowsHtml = bill.items.map((it, idx) => {
+          const mat = state.materials.find(m => m.id === it.matId);
+          const displayName = mat ? getLocalizedMatName(mat, lang) : it.name;
+          const up = splitKD(it.unitPrice);
+          const lt = splitKD(it.qty * it.unitPrice);
+          return `
+            <tr>
+              <td class="center">${idx + 1}</td>
+              <td>${esc(displayName)}</td>
+              <td class="center">${it.qty}</td>
+              <td class="num">${up.kd}</td>
+              <td class="num">${up.fils}</td>
+              <td class="num">${lt.kd}</td>
+              <td class="num">${lt.fils}</td>
+            </tr>
+          `;
+        }).join('');
+
+        // Pad empty rows on A4/A5 for authentic bill book look
+        let padRows = '';
+        if (!isThermal) {
+          const padCount = Math.max(0, 10 - bill.items.length);
+          for (let i = 0; i < padCount; i++) {
+            padRows += `<tr><td class="center">${bill.items.length + i + 1}</td><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>`;
+          }
+        }
+
+        const terms2Text = t.terms2.replace('{d}', bill.promiseDays || '___');
+        const isPaid = getPayState(bill) === 'Paid';
+        const stampText = isPaid ? (t.paidStamp || 'PAID') : (t.unpaidStamp || 'UNPAID');
+
+        document.getElementById('invoiceSheetHost').innerHTML = `
+          <div class="delta-bill-sheet ${size === 'a4' ? '' : size}" dir="${t.dir}">
+            <div class="bill-watermark ${isPaid ? 'paid' : 'unpaid'}">${esc(stampText)}</div>
+            <div class="bill-header-grid">
+              <div style="font-weight:700; font-size:11px;">
+                <div>ZAFAR KAZI</div>
+                <div>MOB : 97247467</div>
+                <div>: 56543325</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="display:inline-flex; align-items:center; gap:6px; justify-content:center;">
+                  <svg viewBox="0 0 64 56" width="26" height="24"><polygon points="32,3 61,53 3,53" fill="currentColor"/><polygon points="32,16 50,48 14,48" fill="#ffffff"/><polygon points="32,26 42,44 22,44" fill="currentColor"/></svg>
+                  <div>
+                    <div style="font-size:13px; font-weight:800;">دلتا بزنس — DELTA BUSINESS</div>
+                    <div style="font-size:9px; font-weight:700;">للتجارة العامة والمقاولات ش ذ.م.م</div>
+                    <div style="font-size:9px; font-weight:700;">GENERAL TRADING &amp; CONTRACTING CO. W.L.L.</div>
+                  </div>
+                </div>
+                <div style="font-size:9px; margin-top:3px;">All kind of laundry material Hanger, sabbon, Clorox, Nylon, starch etc..</div>
+              </div>
+              <div style="text-align:${isThermal ? 'center' : 'right'}; font-weight:700; font-size:11px;">
+                <div>+965 97247467</div>
+                <div>56543325</div>
+                <div class="bill-serial">${esc(bill.serialNo)}</div>
+              </div>
+            </div>
+
+            <div style="text-align:center; font-weight:800; font-size:13px; margin-bottom:8px;">${esc(t.title)}</div>
+
+            <div style="display:grid; grid-template-columns:${isThermal ? '1fr' : '1.4fr 1fr'}; gap:4px 12px; font-size:11px; margin-bottom:6px;">
+              <div><strong>${esc(t.date)}:</strong> ${esc(bill.date)}</div>
+              <div><strong>${esc(t.invNo)}:</strong> ${esc(bill.serialNo)}</div>
+              <div><strong>${esc(t.customer)}:</strong> ${esc(shop.name)}</div>
+              <div><strong>${esc(t.orderNo)}:</strong> ${esc(bill.orderNo || '—')}</div>
+              <div><strong>${esc(t.address)}:</strong> ${esc(shop.area)}${shop.address ? ', ' + esc(shop.address) : ''}</div>
+              <div><strong>${esc(t.phone)}:</strong> ${esc(shop.phone)}</div>
+              <div><strong>${esc(t.contact)}:</strong> ${esc(shop.contact)}</div>
+              <div><strong>Paid / Due:</strong> ${fmtKD(bill.paid)} / ${fmtKD(Math.max(0, bill.total - bill.paid))}</div>
+            </div>
+
+            <table class="bill-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" style="width:28px;">${esc(t.partNo)}</th>
+                  <th rowspan="2">${esc(t.particulars)}</th>
+                  <th rowspan="2" style="width:36px;">${esc(t.qty)}</th>
+                  <th colspan="2">${esc(t.unitPrice)}</th>
+                  <th colspan="2">${esc(t.totalAmount)}</th>
+                </tr>
+                <tr>
+                  <th style="width:36px;">${esc(t.kd)}</th>
+                  <th style="width:34px;">${esc(t.fils)}</th>
+                  <th style="width:40px;">${esc(t.kd)}</th>
+                  <th style="width:34px;">${esc(t.fils)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                ${padRows}
+                <tr style="font-weight:800; background:rgba(18,68,134,0.08);">
+                  <td colspan="5" style="text-align:right;">${esc(t.total)}</td>
+                  <td class="num">${totSplit.kd}</td>
+                  <td class="num">${totSplit.fils}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="display:grid; grid-template-columns:${isThermal ? '1fr' : '1fr 1.2fr'}; gap:8px; font-size:10px; margin-top:8px;">
+              <div style="line-height:1.7;">
+                <div><strong>${esc(t.receiverName)}</strong> ${esc(bill.receiverName || '__________________')}</div>
+                <div><strong>${esc(t.receiverSign)}</strong> __________________</div>
+                <div><strong>${esc(t.civilId)}</strong> ${esc(bill.civilId || '__________________')}</div>
+                <div><strong>${esc(t.soldBy)}</strong> ${esc(bill.soldBy || 'Zafar Kazi')}</div>
+              </div>
+              <div style="text-align:${isThermal ? 'center' : 'right'}; line-height:1.6;">
+                <div style="font-weight:700;">${esc(t.terms1)}</div>
+                <div style="margin-top:4px;">${esc(terms2Text)}</div>
+              </div>
+            </div>
+
+            <div class="bill-footer-bar">
+              <div>Fahaheel - Block 79 Al Dabbous Street - Building No. 1+2, 2nd Floor Office No. : 11</div>
+              <div>Mob.: 99423167 - 98828667 • haroonmalim@hotmail.com</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildWhatsAppBillText(bill, lang) {
+        const shop = getShop(bill.shopId);
+        const t = BILL_T[lang || 'bilingual'] || BILL_T.bilingual;
+        const due = Math.max(0, bill.total - bill.paid);
+        const lines = [
+          `*DELTA BUSINESS — ZAFAR KAZI*`,
+          `${t.title}`,
+          `${t.invNo}: #${bill.serialNo} | ${t.date}: ${bill.date}`,
+          `${t.customer}: ${shop.name} (${shop.area})`,
+          `-------------------------`
+        ];
+        bill.items.forEach((it, i) => {
+          const mat = state.materials.find(m => m.id === it.matId);
+          const nm = mat ? getLocalizedMatName(mat, lang || 'en') : it.name;
+          lines.push(`${i + 1}. ${it.qty}x ${nm} = ${fmtKD(it.qty * it.unitPrice)}`);
+        });
+        lines.push(`-------------------------`);
+        lines.push(`${t.total} *${fmtKD(bill.total)}*`);
+        lines.push(`Paid: ${fmtKD(bill.paid)} | Balance: *${fmtKD(due)}*`);
+        lines.push(`Mob: +965 97247467 / 56543325`);
+        return lines.join('\n');
+      }
+
+      // Direct Bluetooth Thermal Printer (ESC/POS) for Android Chrome
+      async function printBluetoothThermal() {
+        const bill = state.bills.find(b => b.id === activeInvoiceId);
+        if (!bill) return;
+        if (!navigator.bluetooth) {
+          showToast('Use "Print (Any Printer)" for Android Bluetooth/Wi-Fi printers');
+          return;
+        }
+        try {
+          const device = await navigator.bluetooth.requestDevice({
+            acceptAllDevices: true,
+            optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb']
+          });
+          const server = await device.gatt.connect();
+          const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
+          const char = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
+          const text = buildWhatsAppBillText(bill, 'en').replace(/\*/g, '') + '\n\n\n';
+          const bytes = new TextEncoder().encode('\x1B\x40' + text + '\x1D\x56\x41\x10');
+          for (let i = 0; i < bytes.length; i += 100) {
+            await char.writeValue(bytes.slice(i, i + 100));
+          }
+          showToast('Sent to Bluetooth Thermal Printer!');
+        } catch (e) {
+          showToast('Bluetooth printer not connected — use "Print (Any Printer)"');
+        }
+      }
+
+      // ================= MESSAGE / VOICE NOTE PARSER & AI ASSISTANT =================
+      function parseOrderMessage(rawText) {
+        const text = (rawText || '').trim();
+        const lower = text.toLowerCase();
+
+        // Detect matching laundry shop
+        let matchedShop = null;
+        for (const s of state.shops) {
+          const tokens = s.name.toLowerCase().split(/\s+/).filter(w => w.length > 3 && w !== 'laundry' && w !== 'express');
+          if (lower.includes(s.name.toLowerCase()) || tokens.some(tok => lower.includes(tok))) {
+            matchedShop = s;
+            break;
+          }
+        }
+
+        // Detect matching materials + quantities
+        const foundItems = [];
+        const usedIds = new Set();
+
+        // Sort materials by longest alias first so "Superclean Box" matches before "Superclean"
+        const matEntries = state.materials.map(m => ({
+          mat: m,
+          keys: [m.name.toLowerCase(), ...(m.aliases || []).map(a => a.toLowerCase())].sort((a, b) => b.length - a.length)
+        })).sort((a, b) => (b.keys[0] || '').length - (a.keys[0] || '').length);
+
+        for (const entry of matEntries) {
+          for (const key of entry.keys) {
+            if (!key) continue;
+            const escKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            // Match "3 saboon" or "saboon 3" or "saboon x3"
+            const reBefore = new RegExp(`(\\d+)\\s*(?:x|pcs|box|btl|bottle|drum|bag|roll)?\\s*${escKey}`, 'i');
+            const reAfter = new RegExp(`${escKey}\\s*(?:x|:|-)?\\s*(\\d+)`, 'i');
+            let m = lower.match(reBefore) || lower.match(reAfter);
+            if (m && !usedIds.has(entry.mat.id)) {
+              const qty = Math.max(1, parseInt(m[1], 10) || 1);
+              foundItems.push({ matId: entry.mat.id, name: entry.mat.name, qty, unitPrice: entry.mat.price });
+              usedIds.add(entry.mat.id);
+              break;
+            }
+          }
+        }
+
+        return { shop: matchedShop, items: foundItems };
+      }
+
+      function addAiMessage(text, who, actionBtn) {
+        const box = document.getElementById('aiChatBox');
+        const div = document.createElement('div');
+        div.className = `chat-msg ${who}`;
+        div.textContent = text;
+        if (actionBtn) {
+          const wrap = document.createElement('div');
+          wrap.style.marginTop = '8px';
+          wrap.appendChild(actionBtn);
+          div.appendChild(wrap);
+        }
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function handleAiCommand(rawCmd) {
+        const cmd = (rawCmd || '').trim();
+        if (!cmd) return;
+        addAiMessage(cmd, 'user');
+        const lower = cmd.toLowerCase();
+
+        // 1. Price Update Command (e.g., "change saboon price to 6.500", "set hangers 4.750")
+        const priceNumMatch = lower.match(/(\d+(?:\.\d{1,3})?)\s*(?:kd|kwd|dinar|د\.ك)?\s*$/i) || lower.match(/(?:to|=|at|price)\s*(\d+(?:\.\d{1,3})?)/i);
+        if (/(price|rate|cost|change|update|set|ریٹ|سعر|दाम|দাম)/i.test(lower) && priceNumMatch) {
+          const newPrice = parseFloat(priceNumMatch[1]);
+          let matchedMat = null;
+          for (const m of state.materials) {
+            const keys = [m.name.toLowerCase(), ...(m.aliases || []).map(a => a.toLowerCase())];
+            if (keys.some(k => k && lower.includes(k))) { matchedMat = m; break; }
+          }
+          if (matchedMat && !isNaN(newPrice)) {
+            const oldPrice = matchedMat.price;
+            matchedMat.price = +newPrice.toFixed(3);
+            persistAndRender();
+            const sp = splitKD(matchedMat.price);
+            addAiMessage(`Updated "${matchedMat.name}" price from ${fmtKD(oldPrice)} to ${fmtKD(matchedMat.price)} (${sp.kd} K.D. ${sp.fils} Fils). Saved to phone storage.`, 'ai');
+            return;
+          }
+        }
+
+        // 2. Stock Update Command (e.g., "add 10 saboon stock", "restock 5 comfort")
+        if (/(stock|restock|add stock|اسٹاک|مخزون|स्टॉक)/i.test(lower)) {
+          const qtyM = lower.match(/(\d+)/);
+          let matchedMat = null;
+          for (const m of state.materials) {
+            const keys = [m.name.toLowerCase(), ...(m.aliases || []).map(a => a.toLowerCase())];
+            if (keys.some(k => k && lower.includes(k))) { matchedMat = m; break; }
+          }
+          if (matchedMat && qtyM) {
+            const addQty = parseInt(qtyM[1], 10);
+            matchedMat.stock += addQty;
+            persistAndRender();
+            addAiMessage(`Added +${addQty} to "${matchedMat.name}". New stock: ${matchedMat.stock}.`, 'ai');
+            return;
+          }
+        }
+
+        // 3. Pending Balance Query
+        if (/(pending|unpaid|credit|balance|udhaar|بقایا|معلق|बकाया|বকেয়া)/i.test(lower)) {
+          const open = state.bills.filter(b => getPayState(b) !== 'Paid');
+          if (!open.length) {
+            addAiMessage('All bills are fully paid! Pending balance is 0.000 KD.', 'ai');
+          } else {
+            const totalDue = open.reduce((s, b) => s + Math.max(0, b.total - b.paid), 0);
+            const lines = open.map(b => `• ${getShop(b.shopId).name} (#${b.serialNo}): ${fmtKD(b.total - b.paid)}`);
+            addAiMessage(`Total Pending Balance: ${fmtKD(totalDue)}\n\n${lines.join('\n')}`, 'ai');
+          }
+          return;
+        }
+
+        // 4. Low Stock Query
+        if (/(low stock|shortage|finish|کم اسٹاک|منخفض|कम स्टॉक|কম স্টক)/i.test(lower)) {
+          const low = state.materials.filter(m => m.stock <= m.minStock);
+          if (!low.length) {
+            addAiMessage('All 18 materials have healthy stock levels.', 'ai');
+          } else {
+            addAiMessage(`Low Stock Items (${low.length}):\n` + low.map(m => `• ${m.name}: ${m.stock} left (alert at ${m.minStock})`).join('\n'), 'ai');
+          }
+          return;
+        }
+
+        // 5. Bill Creation or Itemized KWD Calculation
+        const parsed = parseOrderMessage(cmd);
+        if (parsed.items.length > 0) {
+          const total = parsed.items.reduce((s, it) => s + it.qty * it.unitPrice, 0);
+          const sp = splitKD(total);
+          const summary = parsed.items.map(it => `• ${it.qty}x ${it.name} @ ${fmtKD(it.unitPrice)} = ${fmtKD(it.qty * it.unitPrice)}`).join('\n');
+          const shopNote = parsed.shop ? `Shop: ${parsed.shop.name}\n` : '';
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-sm btn-primary';
+          btn.textContent = 'Create Delta Bill →';
+          btn.addEventListener('click', () => {
+            closeModal('aiModal');
+            openBillFormModal({ shopId: parsed.shop ? parsed.shop.id : undefined, items: parsed.items, sourceText: cmd });
+          });
+          addAiMessage(`${shopNote}${summary}\n\nTotal: ${fmtKD(total)} (${sp.kd} K.D. | ${sp.fils} Fils)`, 'ai', btn);
+          return;
+        }
+
+        // 6. Pure Math Calculator (e.g., "12 * 4.500 + 3.250")
+        const mathClean = cmd.replace(/[^0-9+\-*/().\s]/g, '').trim();
+        if (mathClean && /\d/.test(mathClean) && /[+\-*/]/.test(mathClean)) {
+          try {
+            const val = Function(`"use strict"; return (${mathClean});`)();
+            if (typeof val === 'number' && isFinite(val)) {
+              const sp = splitKD(val);
+              addAiMessage(`Calculation: ${mathClean} = ${fmtKD(val)} (${sp.kd} K.D. | ${sp.fils} Fils)`, 'ai');
+              return;
+            }
+          } catch (e) {}
+        }
+
+        addAiMessage('I can help with:\n• Update price: "Change saboon price to 6.500"\n• Calculate: "4 saboon + 2 colorox" or "12 * 4.5"\n• Prepare bill: "Bill for Al-Noor: 3 saboon, 2 comfort"\n• Check business: "Who has pending balance?" or "Low stock"', 'ai');
+      }
+
+      // ================= VOICE RECOGNITION (ANDROID CHROME) =================
+      function startVoiceInput(targetInputId, buttonEl, onDone) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showToast('Voice input works in Chrome on Android — you can type anytime');
+          return;
+        }
+        const rec = new SR();
+        rec.lang = (UI_T[state.uiLang] || UI_T.en).speech;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        buttonEl.classList.add('mic-pulse');
+        showToast('Listening... speak now');
+        rec.onresult = ev => {
+          const transcript = ev.results[0][0].transcript;
+          const inp = document.getElementById(targetInputId);
+          inp.value = inp.value ? `${inp.value} ${transcript}` : transcript;
+          if (onDone) onDone(transcript);
+        };
+        rec.onerror = () => showToast('Could not hear clearly — try again or type');
+        rec.onend = () => buttonEl.classList.remove('mic-pulse');
+        try { rec.start(); } catch (e) { buttonEl.classList.remove('mic-pulse'); }
+      }
+
+      // ================= SHOP PHOTO COMPRESSION (FOR 1+ YEAR PHONE STORAGE) =================
+      function compressShopPhoto(file, cb) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 420;
+            let w = img.width, h = img.height;
+            if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            cb(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ================= MODALS OPENERS =================
+      function openShopModal(shopId) {
+        const s = shopId ? state.shops.find(x => x.id === shopId) : null;
+        document.getElementById('shopModalTitle').textContent = s ? 'Edit Laundry Shop' : 'Add Laundry Shop';
+        document.getElementById('sfIdInput').value = s ? s.id : '';
+        document.getElementById('sfNameInput').value = s ? s.name : '';
+        document.getElementById('sfContactInput').value = s ? s.contact : '';
+        document.getElementById('sfPhoneInput').value = s ? s.phone : '+965 ';
+        document.getElementById('sfAreaInput').value = s ? s.area : 'Fahaheel';
+        document.getElementById('sfAddressInput').value = s ? s.address : '';
+        document.getElementById('sfRegularNoteInput').value = s ? s.regularNote : '';
+        setShopPhotoPreview(s ? s.photo : '');
+        openModal('shopModal');
+      }
+
+      function setShopPhotoPreview(dataUrl) {
+        document.getElementById('sfPhotoDataInput').value = dataUrl || '';
+        const box = document.getElementById('sfPhotoPreviewBox');
+        if (dataUrl) {
+          box.className = '';
+          box.innerHTML = `<img src="${dataUrl}" alt="Preview" class="shop-thumb" />`;
+        } else {
+          box.className = 'shop-thumb-placeholder';
+          box.textContent = 'Shop Front Photo';
+        }
+      }
+
+      function openItemModal(matId) {
+        const m = matId ? state.materials.find(x => x.id === matId) : null;
+        document.getElementById('itemModalTitle').textContent = m ? 'Edit Material' : 'Add Material';
+        document.getElementById('ifIdInput').value = m ? m.id : '';
+        document.getElementById('ifNameInput').value = m ? m.name : '';
+        document.getElementById('ifUnitInput').value = m ? m.unit : 'Box / Bottle';
+        document.getElementById('ifPriceInput').value = m ? m.price.toFixed(3) : '';
+        document.getElementById('ifStockInput').value = m ? m.stock : 10;
+        document.getElementById('ifMinStockInput').value = m ? m.minStock : 5;
+        openModal('itemModal');
+      }
+
+      function openPayModal(billId) {
+        const b = state.bills.find(x => x.id === billId);
+        if (!b) return;
+        const due = Math.max(0, +(b.total - b.paid).toFixed(3));
+        document.getElementById('pfBillIdInput').value = b.id;
+        document.getElementById('pfShopName').textContent = getShop(b.shopId).name;
+        document.getElementById('pfBillNo').textContent = `Bill #${b.serialNo}`;
+        document.getElementById('pfBalanceText').textContent = fmtKD(due);
+        document.getElementById('pfAmountInput').value = due.toFixed(3);
+        document.getElementById('pfNoteInput').value = '';
+        openModal('payModal');
+      }
+
+      function openMsgVoiceModal() {
+        document.getElementById('mvTextInput').value = '';
+        document.getElementById('mvAudioFileInput').value = '';
+        document.getElementById('mvAudioPreview').style.display = 'none';
+        document.getElementById('mvParsedPreview').style.display = 'none';
+        pendingVoiceAudioData = '';
+        openModal('msgVoiceModal');
+      }
+
+      function openSettingsModal() {
+        const sizeKB = Math.round(new Blob([JSON.stringify(state)]).size / 1024);
+        const photosCount = state.shops.filter(s => s.photo).length;
+        document.getElementById('storageStatsBox').innerHTML = `
+          <div><strong>On-Device Storage Active (IndexedDB)</strong></div>
+          <div style="margin-top:4px;">Saved Bills: <strong>${state.bills.length}</strong> • Shops: <strong>${state.shops.length}</strong> (${photosCount} with front photos) • Materials: <strong>${state.materials.length}</strong></div>
+          <div style="margin-top:2px;">Storage Used: <strong>${sizeKB} KB</strong> (easily holds 5+ years of bills & photos offline)</div>
+        `;
+        openModal('settingsModal');
+      }
+
+      // ================= EVENT BINDINGS =================
+      function bindEvents() {
+        window.addEventListener('online', updateOnlinePill);
+        window.addEventListener('offline', updateOnlinePill);
+
+        document.getElementById('uiLangSelect').addEventListener('change', e => {
+          state.uiLang = e.target.value;
+          applyLanguage();
+          persistAndRender();
+        });
+
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+        });
+        document.querySelectorAll('[data-jump]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.jump));
+        });
+        document.getElementById('goItemsFromAlert').addEventListener('click', () => switchTab('items'));
+
+        document.querySelectorAll('[data-close]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
+
+        // Home & Tab Buttons
+        document.getElementById('homeNewBillBtn').addEventListener('click', () => openBillFormModal());
+        document.getElementById('billsNewBtn').addEventListener('click', () => openBillFormModal());
+        document.getElementById('homeFromMsgBtn').addEventListener('click', openMsgVoiceModal);
+        document.getElementById('billsFromMsgBtn').addEventListener('click', openMsgVoiceModal);
+        document.getElementById('bfLoadMsgToolBtn').addEventListener('click', () => { closeModal('billFormModal'); openMsgVoiceModal(); });
+        document.getElementById('homeAddShopBtn').addEventListener('click', () => openShopModal());
+        document.getElementById('shopsAddBtn').addEventListener('click', () => openShopModal());
+        document.getElementById('itemsAddBtn').addEventListener('click', () => openItemModal());
+        document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+
+        // AI Assistant openers
+        const openAi = () => {
+          const box = document.getElementById('aiChatBox');
+          if (!box.children.length) {
+            addAiMessage('Salam! I am your Delta Business AI Assistant. Speak or type in English, Arabic, Urdu, Hindi, or Bengali to update prices, calculate K.D., check pending balances, or create bills.', 'ai');
+          }
+          openModal('aiModal');
+        };
+        document.getElementById('aiFabBtn').addEventListener('click', openAi);
+        document.getElementById('homeOpenAiBtn').addEventListener('click', openAi);
+
+        document.getElementById('aiCommandForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const inp = document.getElementById('aiTextInput');
+          handleAiCommand(inp.value);
+          inp.value = '';
+        });
+        document.getElementById('aiMicBtn').addEventListener('click', () => {
+          startVoiceInput('aiTextInput', document.getElementById('aiMicBtn'), text => {
+            handleAiCommand(text);
+            document.getElementById('aiTextInput').value = '';
+          });
+        });
+        document.querySelectorAll('.ai-quick-cmd').forEach(btn => {
+          btn.addEventListener('click', () => handleAiCommand(btn.dataset.cmd));
+        });
+
+        // Message / Voice Note to Bill
+        document.getElementById('mvAudioFileInput').addEventListener('change', e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = ev => {
+            pendingVoiceAudioData = ev.target.result;
+            const ap = document.getElementById('mvAudioPreview');
+            ap.src = pendingVoiceAudioData;
+            ap.style.display = 'block';
+            showToast('Voice note attached — play it or tap Listen to auto-fill');
+          };
+          r.readAsDataURL(f);
+        });
+        document.getElementById('mvMicBtn').addEventListener('click', () => {
+          startVoiceInput('mvTextInput', document.getElementById('mvMicBtn'));
+        });
+        document.querySelectorAll('.mv-sample-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('mvTextInput').value = btn.dataset.sample;
+            document.getElementById('mvParseBtn').click();
+          });
+        });
+        document.getElementById('mvParseBtn').addEventListener('click', () => {
+          const txt = document.getElementById('mvTextInput').value;
+          const parsed = parseOrderMessage(txt);
+          const box = document.getElementById('mvParsedPreview');
+          box.style.display = 'block';
+          if (!parsed.items.length) {
+            box.innerHTML = 'No materials detected yet. Mention quantity & item name like <strong>3 saboon, 2 colorox</strong>.';
+          } else {
+            const sum = parsed.items.reduce((s, i) => s + i.qty * i.unitPrice, 0);
+            box.innerHTML = `
+              <div><strong>Detected ${parsed.items.length} item(s)${parsed.shop ? ' for ' + esc(parsed.shop.name) : ''}:</strong></div>
+              ${parsed.items.map(i => `<div>• ${i.qty}x ${esc(i.name)} (${fmtKD(i.qty * i.unitPrice)})</div>`).join('')}
+              <div style="margin-top:4px; font-weight:800;">Estimated Total: ${fmtKD(sum)}</div>
+            `;
+          }
+        });
+        document.getElementById('mvCreateBillBtn').addEventListener('click', () => {
+          const txt = document.getElementById('mvTextInput').value.trim();
+          const parsed = parseOrderMessage(txt);
+          closeModal('msgVoiceModal');
+          openBillFormModal({
+            shopId: parsed.shop ? parsed.shop.id : undefined,
+            items: parsed.items.length ? parsed.items : undefined,
+            sourceText: txt,
+            audioData: pendingVoiceAudioData
+          });
+          showToast(parsed.items.length ? `Auto-filled ${parsed.items.length} items!` : 'Opened bill with voice note attached');
+        });
+
+        // Bill Form Submit
+        document.getElementById('bfAddRowBtn').addEventListener('click', () => addBillFormRow());
+        document.getElementById('billForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const shopId = document.getElementById('bfShopSelect').value;
+          const date = document.getElementById('bfDateInput').value || getKuwaitNow().iso;
+          const billType = document.getElementById('bfTypeSelect').value;
+          const orderNo = document.getElementById('bfOrderNoInput').value.trim();
+          const promiseDays = parseInt(document.getElementById('bfPromiseDaysInput').value, 10) || 0;
+          const receiverName = document.getElementById('bfReceiverName').value.trim();
+          const civilId = document.getElementById('bfCivilId').value.trim();
+          const soldBy = document.getElementById('bfSoldByInput').value.trim() || 'Zafar Kazi';
+
+          const items = [];
+          let total = 0;
+          document.querySelectorAll('#bfRowsContainer .bf-row').forEach(r => {
+            const matId = r.querySelector('.bf-mat').value;
+            const qty = Math.max(1, parseInt(r.querySelector('.bf-qty').value, 10) || 1);
+            const unitPrice = Math.max(0, parseFloat(r.querySelector('.bf-price').value) || 0);
+            const mat = state.materials.find(m => m.id === matId);
+            if (mat) {
+              items.push({ matId: mat.id, name: mat.name, qty, unitPrice: +unitPrice.toFixed(3) });
+              total += qty * unitPrice;
+              mat.stock = Math.max(0, mat.stock - qty);
+            }
+          });
+
+          total = +total.toFixed(3);
+          const paidInput = Math.max(0, parseFloat(document.getElementById('bfPaidNowInput').value) || 0);
+          const paid = billType === 'Cash' && paidInput === 0 ? total : Math.min(total, +paidInput.toFixed(3));
+          const serialNo = String(state.nextSerial).padStart(4, '0');
+          state.nextSerial += 1;
+
+          const newBill = {
+            id: 'b-' + Date.now(),
+            serialNo, orderNo, shopId, date, billType,
+            status: 'Pending', promiseDays, receiverName, civilId, soldBy,
+            items, total, paid,
+            payments: paid > 0 ? [{ date, amount: paid, method: billType === 'Cash' ? 'Cash' : 'Cash', note: 'Initial payment' }] : [],
+            sourceText: pendingSourceText,
+            audioData: pendingVoiceAudioData
+          };
+
+          state.bills.unshift(newBill);
+          closeModal('billFormModal');
+          persistAndRender();
+          openInvoiceModal(newBill.id);
+          showToast(`Delta Bill #${serialNo} saved!`);
+        });
+
+        // Invoice Controls
+        document.getElementById('billPrintLangSelect').addEventListener('change', renderInvoiceSheet);
+        document.getElementById('billPrinterSizeSelect').addEventListener('change', renderInvoiceSheet);
+        document.getElementById('invPrintBtn').addEventListener('click', () => window.print());
+        document.getElementById('invBtPrintBtn').addEventListener('click', printBluetoothThermal);
+        document.getElementById('invWhatsAppCopyBtn').addEventListener('click', () => {
+          const bill = state.bills.find(b => b.id === activeInvoiceId);
+          if (!bill) return;
+          const lang = document.getElementById('billPrintLangSelect').value;
+          copyToClipboard(buildWhatsAppBillText(bill, lang), 'WhatsApp bill copied!');
+        });
+
+        // Shop Form + Photo Upload
+        document.getElementById('sfPhotoFileInput').addEventListener('change', e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          compressShopPhoto(f, dataUrl => {
+            setShopPhotoPreview(dataUrl);
+            showToast('Shop front photo ready');
+          });
+          e.target.value = '';
+        });
+        document.getElementById('sfRemovePhotoBtn').addEventListener('click', () => setShopPhotoPreview(''));
+        document.getElementById('shopForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const id = document.getElementById('sfIdInput').value;
+          const payload = {
+            id: id || 's-' + Date.now(),
+            name: document.getElementById('sfNameInput').value.trim(),
+            contact: document.getElementById('sfContactInput').value.trim(),
+            phone: document.getElementById('sfPhoneInput').value.trim(),
+            area: document.getElementById('sfAreaInput').value,
+            address: document.getElementById('sfAddressInput').value.trim(),
+            regularNote: document.getElementById('sfRegularNoteInput').value.trim(),
+            photo: document.getElementById('sfPhotoDataInput').value || ''
+          };
+          if (id) {
+            const idx = state.shops.findIndex(s => s.id === id);
+            if (idx !== -1) state.shops[idx] = payload;
+            showToast('Laundry updated');
+          } else {
+            state.shops.unshift(payload);
+            showToast('Laundry shop added');
+          }
+          closeModal('shopModal');
+          persistAndRender();
+        });
+
+        // Material Form
+        document.getElementById('itemForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const id = document.getElementById('ifIdInput').value;
+          const existing = id ? state.materials.find(m => m.id === id) : null;
+          const payload = {
+            id: id || 'm-' + Date.now(),
+            name: document.getElementById('ifNameInput').value.trim(),
+            unit: document.getElementById('ifUnitInput').value.trim() || 'Unit',
+            price: +(parseFloat(document.getElementById('ifPriceInput').value) || 0).toFixed(3),
+            stock: Math.max(0, parseInt(document.getElementById('ifStockInput').value, 10) || 0),
+            minStock: Math.max(1, parseInt(document.getElementById('ifMinStockInput').value, 10) || 5),
+            aliases: existing ? existing.aliases : [document.getElementById('ifNameInput').value.trim().toLowerCase()],
+            names: existing ? existing.names : {}
+          };
+          if (id) {
+            const idx = state.materials.findIndex(m => m.id === id);
+            if (idx !== -1) state.materials[idx] = payload;
+            showToast('Material updated');
+          } else {
+            state.materials.push(payload);
+            showToast('Material added');
+          }
+          closeModal('itemModal');
+          persistAndRender();
+        });
+
+        // Payment Form
+        document.getElementById('payForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const b = state.bills.find(x => x.id === document.getElementById('pfBillIdInput').value);
+          if (!b) return;
+          const amt = Math.max(0, parseFloat(document.getElementById('pfAmountInput').value) || 0);
+          const due = Math.max(0, +(b.total - b.paid).toFixed(3));
+          const applied = Math.min(due, +amt.toFixed(3));
+          if (applied <= 0) return;
+          b.paid = +(b.paid + applied).toFixed(3);
+          b.payments.push({
+            date: getKuwaitNow().iso,
+            amount: applied,
+            method: document.getElementById('pfMethodInput').value,
+            note: document.getElementById('pfNoteInput').value.trim()
+          });
+          closeModal('payModal');
+          persistAndRender();
+          showToast(`Payment of ${fmtKD(applied)} recorded!`);
+        });
+
+        // Filters & Search
+        document.getElementById('billSearchInput').addEventListener('input', renderBills);
+        document.getElementById('billMonthFilter').addEventListener('change', renderBills);
+        document.querySelectorAll('[data-bfilter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            billFilter = btn.dataset.bfilter;
+            document.querySelectorAll('[data-bfilter]').forEach(b => b.classList.toggle('active', b.dataset.bfilter === billFilter));
+            renderBills();
+          });
+        });
+
+        document.getElementById('shopSearchInput').addEventListener('input', renderShops);
+        document.getElementById('shopAreaFilter').addEventListener('change', renderShops);
+        document.getElementById('itemSearchInput').addEventListener('input', renderItems);
+
+        // Calendar Navigation
+        document.getElementById('calPrevBtn').addEventListener('click', () => {
+          calViewMonth -= 1;
+          if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; }
+          renderCalendar();
+        });
+        document.getElementById('calNextBtn').addEventListener('click', () => {
+          calViewMonth += 1;
+          if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; }
+          renderCalendar();
+        });
+        document.getElementById('calTodayBtn').addEventListener('click', () => {
+          const kw = getKuwaitNow();
+          calViewYear = kw.year;
+          calViewMonth = kw.month;
+          calSelectedISO = kw.iso;
+          renderCalendar();
+        });
+        document.getElementById('calAddBillForDateBtn').addEventListener('click', () => {
+          openBillFormModal({ date: calSelectedISO });
+        });
+
+        // Backup & Settings
+        document.getElementById('exportBackupBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `delta-business-kw-backup-${getKuwaitNow().iso}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON exported!');
+        });
+        document.getElementById('importBackupInput').addEventListener('change', e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed.materials && parsed.shops && parsed.bills) {
+                state = parsed;
+                applyLanguage();
+                persistAndRender();
+                closeModal('settingsModal');
+                showToast('Backup restored!');
+              } else {
+                showToast('Invalid backup file');
+              }
+            } catch (err) { showToast('Could not read JSON'); }
+          };
+          r.readAsText(f);
+          e.target.value = '';
+        });
+        document.getElementById('resetDataBtn').addEventListener('click', () => {
+          state = getSeedState();
+          applyLanguage();
+          persistAndRender();
+          closeModal('settingsModal');
+          showToast('Reset to sample Delta Business data');
+        });
+
+        // Delegated Click Actions
+        document.body.addEventListener('click', e => {
+          const el = e.target.closest('[data-act]');
+          if (!el) return;
+          const act = el.dataset.act;
+          const id = el.dataset.id;
+
+          if (act === 'open-inv') openInvoiceModal(id);
+          else if (act === 'open-pay') openPayModal(id);
+          else if (act === 'mark-del') {
+            const b = state.bills.find(x => x.id === id);
+            if (b) { b.status = 'Delivered'; persistAndRender(); showToast(`Bill #${b.serialNo} marked Delivered`); }
+          } else if (act === 'wa-bill') {
+            const b = state.bills.find(x => x.id === id);
+            if (b) copyToClipboard(buildWhatsAppBillText(b, state.uiLang), 'WhatsApp bill copied!');
+          } else if (act === 'cal-select') {
+            calSelectedISO = el.dataset.date;
+            renderCalendar();
+          } else if (act === 'edit-shop') openShopModal(id);
+          else if (act === 'bill-for-shop') openBillFormModal({ shopId: id });
+          else if (act === 'preview-photo') {
+            const s = state.shops.find(x => x.id === id);
+            if (s && s.photo) {
+              document.getElementById('photoPreviewTitle').textContent = s.name;
+              document.getElementById('photoPreviewImg').src = s.photo;
+              openModal('photoPreviewModal');
+            }
+          } else if (act === 'edit-item') openItemModal(id);
+          else if (act === 'adj-stock') {
+            const m = state.materials.find(x => x.id === id);
+            const delta = parseInt(el.dataset.delta, 10) || 0;
+            if (m) { m.stock = Math.max(0, m.stock + delta); persistAndRender(); showToast(`${m.name}: ${m.stock} in stock`); }
+          }
+        });
+      }
+
+      // ================= INIT =================
+      async function init() {
+        state = await loadFromPhoneStorage();
+        bindEvents();
+        applyLanguage();
+        updateAutoClock();
+        setInterval(updateAutoClock, 30000);
+        renderAll();
+      }
+
+      init();
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
